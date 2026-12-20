@@ -1,0 +1,2353 @@
+{
+  "status": "complete",
+  "development": {
+    "m72h": {
+      "view_1d": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m72h\\manifest.json": {
+              "bytes": 2713,
+              "mtime_ns": 1797625299903020500
+            },
+            "artifacts\\validation\\m72h\\catalog.parquet": {
+              "bytes": 166344080,
+              "mtime_ns": 1797625298778643600
+            },
+            "artifacts\\validation\\m72h\\requests_sample.parquet": {
+              "bytes": 783676,
+              "mtime_ns": 1797625299454970400
+            },
+            "artifacts\\validation\\m72h\\blocked_pairs.parquet": {
+              "bytes": 21098353,
+              "mtime_ns": 1797625299877466600
+            },
+            "artifacts\\validation\\m72h\\targets_sample.parquet": {
+              "bytes": 12383,
+              "mtime_ns": 1797625299899023300
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "view_1d",
+        "metrics": {
+          "requests": 32870,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "mean_candidates": 99.96729540614542,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "ndcg_at_10_all": 0.00026004947327717406,
+          "ndcg_at_10_nonempty": 0.020018328305903305,
+          "recall_at_10_all": 0.00047510394483318125,
+          "recall_at_10_nonempty": 0.03657298985167838,
+          "recall_at_100_all": 0.0021907852482844874,
+          "recall_at_100_nonempty": 0.16864428831641945
+        },
+        "validation": {
+          "requests": 32870,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00026004947327717406,
+          "ndcg_at_10_nonempty": 0.020018328305903305,
+          "recall_at_100_all": 0.0004751039448331812,
+          "recall_at_100_nonempty": 0.036572989851678374,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 32870,
+            "min_items": 7,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -259200000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 54506819,
+            "mtime_ns": 1797637754464341000
+          },
+          "statistics": {
+            "user_item_event_pairs": 69706803,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -259201000000,
+            "items": 9652792,
+            "seconds": 218.935
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9527746,
+          "fallback_pool_items": 201266,
+          "segments": 1942,
+          "min_pool_size": 101,
+          "max_pool_size": 593,
+          "seconds": 32.48
+        },
+        "csv_sha256": "dcbc8747ac07a675baf8c2d55f6209c7628d5fc7b234381544ff6b4da9da36c1",
+        "seconds": 7.637
+      },
+      "view_7d": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m72h\\manifest.json": {
+              "bytes": 2713,
+              "mtime_ns": 1797625299903020500
+            },
+            "artifacts\\validation\\m72h\\catalog.parquet": {
+              "bytes": 166344080,
+              "mtime_ns": 1797625298778643600
+            },
+            "artifacts\\validation\\m72h\\requests_sample.parquet": {
+              "bytes": 783676,
+              "mtime_ns": 1797625299454970400
+            },
+            "artifacts\\validation\\m72h\\blocked_pairs.parquet": {
+              "bytes": 21098353,
+              "mtime_ns": 1797625299877466600
+            },
+            "artifacts\\validation\\m72h\\targets_sample.parquet": {
+              "bytes": 12383,
+              "mtime_ns": 1797625299899023300
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "view_7d",
+        "metrics": {
+          "requests": 32870,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "mean_candidates": 99.96729540614542,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "ndcg_at_10_all": 0.00022184223533500992,
+          "ndcg_at_10_nonempty": 0.01707717628913765,
+          "recall_at_10_all": 0.00040901869316837375,
+          "recall_at_10_nonempty": 0.031485818371064275,
+          "recall_at_100_all": 0.0015213129162018723,
+          "recall_at_100_nonempty": 0.11710902940411134
+        },
+        "validation": {
+          "requests": 32870,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00022184223533500992,
+          "ndcg_at_10_nonempty": 0.01707717628913765,
+          "recall_at_100_all": 0.00040901869316837375,
+          "recall_at_100_nonempty": 0.031485818371064275,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 32870,
+            "min_items": 7,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -259200000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 54506819,
+            "mtime_ns": 1797637754464341000
+          },
+          "statistics": {
+            "user_item_event_pairs": 69706803,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -259201000000,
+            "items": 9652792,
+            "seconds": 218.935
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9527746,
+          "fallback_pool_items": 201266,
+          "segments": 1942,
+          "min_pool_size": 101,
+          "max_pool_size": 593,
+          "seconds": 32.48
+        },
+        "csv_sha256": "0bdac95104915df99867dda85da307df7243dc834d082905ccc4ab61637ecfce",
+        "seconds": 4.329
+      },
+      "view_all": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m72h\\manifest.json": {
+              "bytes": 2713,
+              "mtime_ns": 1797625299903020500
+            },
+            "artifacts\\validation\\m72h\\catalog.parquet": {
+              "bytes": 166344080,
+              "mtime_ns": 1797625298778643600
+            },
+            "artifacts\\validation\\m72h\\requests_sample.parquet": {
+              "bytes": 783676,
+              "mtime_ns": 1797625299454970400
+            },
+            "artifacts\\validation\\m72h\\blocked_pairs.parquet": {
+              "bytes": 21098353,
+              "mtime_ns": 1797625299877466600
+            },
+            "artifacts\\validation\\m72h\\targets_sample.parquet": {
+              "bytes": 12383,
+              "mtime_ns": 1797625299899023300
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "view_all",
+        "metrics": {
+          "requests": 32870,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "mean_candidates": 99.96729540614542,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "ndcg_at_10_all": 0.00019163339842626531,
+          "ndcg_at_10_nonempty": 0.01475173256738019,
+          "recall_at_10_all": 0.0003473278572152926,
+          "recall_at_10_nonempty": 0.026736924277907886,
+          "recall_at_100_all": 0.0011097589831998106,
+          "recall_at_100_nonempty": 0.08542805100182149
+        },
+        "validation": {
+          "requests": 32870,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00019163339842626531,
+          "ndcg_at_10_nonempty": 0.01475173256738019,
+          "recall_at_100_all": 0.00034732785721529254,
+          "recall_at_100_nonempty": 0.026736924277907883,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 32870,
+            "min_items": 7,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -259200000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 54506819,
+            "mtime_ns": 1797637754464341000
+          },
+          "statistics": {
+            "user_item_event_pairs": 69706803,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -259201000000,
+            "items": 9652792,
+            "seconds": 218.935
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9527746,
+          "fallback_pool_items": 201266,
+          "segments": 1942,
+          "min_pool_size": 101,
+          "max_pool_size": 593,
+          "seconds": 32.48
+        },
+        "csv_sha256": "9304c52de82cfe16f0d859fc23b0d09ad07c45ca45366387dd09e85c5257cd05",
+        "seconds": 26.176
+      },
+      "favorite_1d": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m72h\\manifest.json": {
+              "bytes": 2713,
+              "mtime_ns": 1797625299903020500
+            },
+            "artifacts\\validation\\m72h\\catalog.parquet": {
+              "bytes": 166344080,
+              "mtime_ns": 1797625298778643600
+            },
+            "artifacts\\validation\\m72h\\requests_sample.parquet": {
+              "bytes": 783676,
+              "mtime_ns": 1797625299454970400
+            },
+            "artifacts\\validation\\m72h\\blocked_pairs.parquet": {
+              "bytes": 21098353,
+              "mtime_ns": 1797625299877466600
+            },
+            "artifacts\\validation\\m72h\\targets_sample.parquet": {
+              "bytes": 12383,
+              "mtime_ns": 1797625299899023300
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "favorite_1d",
+        "metrics": {
+          "requests": 32870,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "mean_candidates": 99.96729540614542,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "ndcg_at_10_all": 0.0003522873255489292,
+          "ndcg_at_10_nonempty": 0.02711869880747846,
+          "recall_at_10_all": 0.0005891897373491531,
+          "recall_at_10_nonempty": 0.045355191256830595,
+          "recall_at_100_all": 0.002030681011514598,
+          "recall_at_100_nonempty": 0.15631963664750548
+        },
+        "validation": {
+          "requests": 32870,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.0003522873255489291,
+          "ndcg_at_10_nonempty": 0.027118698807478452,
+          "recall_at_100_all": 0.0005891897373491531,
+          "recall_at_100_nonempty": 0.045355191256830595,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 32870,
+            "min_items": 7,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -259200000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 54506819,
+            "mtime_ns": 1797637754464341000
+          },
+          "statistics": {
+            "user_item_event_pairs": 69706803,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -259201000000,
+            "items": 9652792,
+            "seconds": 218.935
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9527746,
+          "fallback_pool_items": 201266,
+          "segments": 1942,
+          "min_pool_size": 101,
+          "max_pool_size": 593,
+          "seconds": 32.48
+        },
+        "csv_sha256": "4e7e6e1d0aa4aa357c1f416bedb545ae5b2e03cda9be5661067ecf450d05d358",
+        "seconds": 7.755
+      },
+      "favorite_7d": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m72h\\manifest.json": {
+              "bytes": 2713,
+              "mtime_ns": 1797625299903020500
+            },
+            "artifacts\\validation\\m72h\\catalog.parquet": {
+              "bytes": 166344080,
+              "mtime_ns": 1797625298778643600
+            },
+            "artifacts\\validation\\m72h\\requests_sample.parquet": {
+              "bytes": 783676,
+              "mtime_ns": 1797625299454970400
+            },
+            "artifacts\\validation\\m72h\\blocked_pairs.parquet": {
+              "bytes": 21098353,
+              "mtime_ns": 1797625299877466600
+            },
+            "artifacts\\validation\\m72h\\targets_sample.parquet": {
+              "bytes": 12383,
+              "mtime_ns": 1797625299899023300
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "favorite_7d",
+        "metrics": {
+          "requests": 32870,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "mean_candidates": 99.96729540614542,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "ndcg_at_10_all": 0.0002989901806433847,
+          "ndcg_at_10_nonempty": 0.02301594200877765,
+          "recall_at_10_all": 0.00045887840989757635,
+          "recall_at_10_nonempty": 0.03532396565183451,
+          "recall_at_100_all": 0.001464016495960518,
+          "recall_at_100_nonempty": 0.11269841269841271
+        },
+        "validation": {
+          "requests": 32870,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.0002989901806433847,
+          "ndcg_at_10_nonempty": 0.02301594200877765,
+          "recall_at_100_all": 0.00045887840989757635,
+          "recall_at_100_nonempty": 0.03532396565183451,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 32870,
+            "min_items": 7,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -259200000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 54506819,
+            "mtime_ns": 1797637754464341000
+          },
+          "statistics": {
+            "user_item_event_pairs": 69706803,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -259201000000,
+            "items": 9652792,
+            "seconds": 218.935
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9527746,
+          "fallback_pool_items": 201266,
+          "segments": 1942,
+          "min_pool_size": 101,
+          "max_pool_size": 593,
+          "seconds": 32.48
+        },
+        "csv_sha256": "0e3fae7eb8f5d0d4a6058ab481c560a7f8ba4f273889ecc68aafd5184164dc0e",
+        "seconds": 8.279
+      },
+      "favorite_all": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m72h\\manifest.json": {
+              "bytes": 2713,
+              "mtime_ns": 1797625299903020500
+            },
+            "artifacts\\validation\\m72h\\catalog.parquet": {
+              "bytes": 166344080,
+              "mtime_ns": 1797625298778643600
+            },
+            "artifacts\\validation\\m72h\\requests_sample.parquet": {
+              "bytes": 783676,
+              "mtime_ns": 1797625299454970400
+            },
+            "artifacts\\validation\\m72h\\blocked_pairs.parquet": {
+              "bytes": 21098353,
+              "mtime_ns": 1797625299877466600
+            },
+            "artifacts\\validation\\m72h\\targets_sample.parquet": {
+              "bytes": 12383,
+              "mtime_ns": 1797625299899023300
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "favorite_all",
+        "metrics": {
+          "requests": 32870,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "mean_candidates": 99.96729540614542,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "ndcg_at_10_all": 0.00025657016772481924,
+          "ndcg_at_10_nonempty": 0.01975049511268105,
+          "recall_at_10_all": 0.00041831457255856407,
+          "recall_at_10_nonempty": 0.032201405152224825,
+          "recall_at_100_all": 0.001226380015549471,
+          "recall_at_100_nonempty": 0.09440541243819932
+        },
+        "validation": {
+          "requests": 32870,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.0002565701677248192,
+          "ndcg_at_10_nonempty": 0.019750495112681045,
+          "recall_at_100_all": 0.000418314572558564,
+          "recall_at_100_nonempty": 0.032201405152224825,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 32870,
+            "min_items": 7,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -259200000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 54506819,
+            "mtime_ns": 1797637754464341000
+          },
+          "statistics": {
+            "user_item_event_pairs": 69706803,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -259201000000,
+            "items": 9652792,
+            "seconds": 218.935
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9527746,
+          "fallback_pool_items": 201266,
+          "segments": 1942,
+          "min_pool_size": 101,
+          "max_pool_size": 593,
+          "seconds": 32.48
+        },
+        "csv_sha256": "edfab8720322b1d4a40558283c5961d6c32af8aa7a3afdb03d831a657ddb7271",
+        "seconds": 10.889
+      },
+      "contact_1d": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m72h\\manifest.json": {
+              "bytes": 2713,
+              "mtime_ns": 1797625299903020500
+            },
+            "artifacts\\validation\\m72h\\catalog.parquet": {
+              "bytes": 166344080,
+              "mtime_ns": 1797625298778643600
+            },
+            "artifacts\\validation\\m72h\\requests_sample.parquet": {
+              "bytes": 783676,
+              "mtime_ns": 1797625299454970400
+            },
+            "artifacts\\validation\\m72h\\blocked_pairs.parquet": {
+              "bytes": 21098353,
+              "mtime_ns": 1797625299877466600
+            },
+            "artifacts\\validation\\m72h\\targets_sample.parquet": {
+              "bytes": 12383,
+              "mtime_ns": 1797625299899023300
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "contact_1d",
+        "metrics": {
+          "requests": 32870,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "mean_candidates": 99.96729540614542,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "ndcg_at_10_all": 0.00029600699564926857,
+          "ndcg_at_10_nonempty": 0.022786299641666178,
+          "recall_at_10_all": 0.0005121184464050299,
+          "recall_at_10_nonempty": 0.039422326307572204,
+          "recall_at_100_all": 0.001775774170054669,
+          "recall_at_100_nonempty": 0.13669718259882196
+        },
+        "validation": {
+          "requests": 32870,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00029600699564926857,
+          "ndcg_at_10_nonempty": 0.022786299641666178,
+          "recall_at_100_all": 0.0005121184464050299,
+          "recall_at_100_nonempty": 0.039422326307572204,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 32870,
+            "min_items": 7,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -259200000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 54506819,
+            "mtime_ns": 1797637754464341000
+          },
+          "statistics": {
+            "user_item_event_pairs": 69706803,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -259201000000,
+            "items": 9652792,
+            "seconds": 218.935
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9527746,
+          "fallback_pool_items": 201266,
+          "segments": 1942,
+          "min_pool_size": 101,
+          "max_pool_size": 593,
+          "seconds": 32.48
+        },
+        "csv_sha256": "66645b0cb0ff85578b8a37159c198c3e73b32fde7fe343b82e15f5c395c01da1",
+        "seconds": 6.928
+      },
+      "contact_7d": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m72h\\manifest.json": {
+              "bytes": 2713,
+              "mtime_ns": 1797625299903020500
+            },
+            "artifacts\\validation\\m72h\\catalog.parquet": {
+              "bytes": 166344080,
+              "mtime_ns": 1797625298778643600
+            },
+            "artifacts\\validation\\m72h\\requests_sample.parquet": {
+              "bytes": 783676,
+              "mtime_ns": 1797625299454970400
+            },
+            "artifacts\\validation\\m72h\\blocked_pairs.parquet": {
+              "bytes": 21098353,
+              "mtime_ns": 1797625299877466600
+            },
+            "artifacts\\validation\\m72h\\targets_sample.parquet": {
+              "bytes": 12383,
+              "mtime_ns": 1797625299899023300
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "contact_7d",
+        "metrics": {
+          "requests": 32870,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "mean_candidates": 99.96729540614542,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "ndcg_at_10_all": 0.00031348396296189906,
+          "ndcg_at_10_nonempty": 0.024131657757746186,
+          "recall_at_10_all": 0.0004598925058310516,
+          "recall_at_10_nonempty": 0.03540202966432475,
+          "recall_at_100_all": 0.0016718293368734503,
+          "recall_at_100_nonempty": 0.12869562131857215
+        },
+        "validation": {
+          "requests": 32870,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00031348396296189906,
+          "ndcg_at_10_nonempty": 0.024131657757746186,
+          "recall_at_100_all": 0.00045989250583105157,
+          "recall_at_100_nonempty": 0.03540202966432474,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 32870,
+            "min_items": 7,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -259200000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 54506819,
+            "mtime_ns": 1797637754464341000
+          },
+          "statistics": {
+            "user_item_event_pairs": 69706803,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -259201000000,
+            "items": 9652792,
+            "seconds": 218.935
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9527746,
+          "fallback_pool_items": 201266,
+          "segments": 1942,
+          "min_pool_size": 101,
+          "max_pool_size": 593,
+          "seconds": 32.48
+        },
+        "csv_sha256": "a56406c965780c9debf83f1301acc77d4d69e87926a149e2dac48c9856893b06",
+        "seconds": 6.706
+      },
+      "contact_all": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m72h\\manifest.json": {
+              "bytes": 2713,
+              "mtime_ns": 1797625299903020500
+            },
+            "artifacts\\validation\\m72h\\catalog.parquet": {
+              "bytes": 166344080,
+              "mtime_ns": 1797625298778643600
+            },
+            "artifacts\\validation\\m72h\\requests_sample.parquet": {
+              "bytes": 783676,
+              "mtime_ns": 1797625299454970400
+            },
+            "artifacts\\validation\\m72h\\blocked_pairs.parquet": {
+              "bytes": 21098353,
+              "mtime_ns": 1797625299877466600
+            },
+            "artifacts\\validation\\m72h\\targets_sample.parquet": {
+              "bytes": 12383,
+              "mtime_ns": 1797625299899023300
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "contact_all",
+        "metrics": {
+          "requests": 32870,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "mean_candidates": 99.96729540614542,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "ndcg_at_10_all": 0.00033833962149808656,
+          "ndcg_at_10_nonempty": 0.02604501957527425,
+          "recall_at_10_all": 0.0005450765642429773,
+          "recall_at_10_nonempty": 0.041959406713505065,
+          "recall_at_100_all": 0.0014640779563201225,
+          "recall_at_100_nonempty": 0.11270314385068483
+        },
+        "validation": {
+          "requests": 32870,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999908731365988,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00033833962149808656,
+          "ndcg_at_10_nonempty": 0.02604501957527425,
+          "recall_at_100_all": 0.0005450765642429773,
+          "recall_at_100_nonempty": 0.041959406713505065,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 32870,
+            "min_items": 7,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -259200000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 54506819,
+            "mtime_ns": 1797637754464341000
+          },
+          "statistics": {
+            "user_item_event_pairs": 69706803,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -259201000000,
+            "items": 9652792,
+            "seconds": 218.935
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9527746,
+          "fallback_pool_items": 201266,
+          "segments": 1942,
+          "min_pool_size": 101,
+          "max_pool_size": 593,
+          "seconds": 32.48
+        },
+        "csv_sha256": "86224af094f0b22719b262e0119c687543b319b9ef9737611a1f01cf566674cd",
+        "seconds": 9.607
+      }
+    },
+    "m48h": {
+      "view_1d": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m48h\\manifest.json": {
+              "bytes": 2714,
+              "mtime_ns": 1797625448519133500
+            },
+            "artifacts\\validation\\m48h\\catalog.parquet": {
+              "bytes": 170477576,
+              "mtime_ns": 1797625447282040100
+            },
+            "artifacts\\validation\\m48h\\requests_sample.parquet": {
+              "bytes": 794101,
+              "mtime_ns": 1797625447991760500
+            },
+            "artifacts\\validation\\m48h\\blocked_pairs.parquet": {
+              "bytes": 22021106,
+              "mtime_ns": 1797625448494346300
+            },
+            "artifacts\\validation\\m48h\\targets_sample.parquet": {
+              "bytes": 10996,
+              "mtime_ns": 1797625448514488500
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "view_1d",
+        "metrics": {
+          "requests": 33375,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "mean_candidates": 99.95499625468165,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "ndcg_at_10_all": 0.0003503096244987207,
+          "ndcg_at_10_nonempty": 0.029978419788832825,
+          "recall_at_10_all": 0.0005820224719101124,
+          "recall_at_10_nonempty": 0.04980769230769231,
+          "recall_at_100_all": 0.0021585518102372036,
+          "recall_at_100_nonempty": 0.18472222222222223
+        },
+        "validation": {
+          "requests": 33375,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.0003503096244987207,
+          "ndcg_at_10_nonempty": 0.029978419788832825,
+          "recall_at_100_all": 0.0005820224719101123,
+          "recall_at_100_nonempty": 0.0498076923076923,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 33375,
+            "min_items": 2,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -172800000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 55866110,
+            "mtime_ns": 1797638263436804500
+          },
+          "statistics": {
+            "user_item_event_pairs": 72673656,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -172801000000,
+            "items": 9893217,
+            "seconds": 381.371
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9761840,
+          "fallback_pool_items": 201744,
+          "segments": 1948,
+          "min_pool_size": 101,
+          "max_pool_size": 616,
+          "seconds": 46.913
+        },
+        "csv_sha256": "f47c36c444376ca448d05344990e2f2f4cf92485790b6994437bd21609981403",
+        "seconds": 10.527
+      },
+      "view_7d": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m48h\\manifest.json": {
+              "bytes": 2714,
+              "mtime_ns": 1797625448519133500
+            },
+            "artifacts\\validation\\m48h\\catalog.parquet": {
+              "bytes": 170477576,
+              "mtime_ns": 1797625447282040100
+            },
+            "artifacts\\validation\\m48h\\requests_sample.parquet": {
+              "bytes": 794101,
+              "mtime_ns": 1797625447991760500
+            },
+            "artifacts\\validation\\m48h\\blocked_pairs.parquet": {
+              "bytes": 22021106,
+              "mtime_ns": 1797625448494346300
+            },
+            "artifacts\\validation\\m48h\\targets_sample.parquet": {
+              "bytes": 10996,
+              "mtime_ns": 1797625448514488500
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "view_7d",
+        "metrics": {
+          "requests": 33375,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "mean_candidates": 99.95499625468165,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "ndcg_at_10_all": 0.00018895070105793543,
+          "ndcg_at_10_nonempty": 0.01616981960976563,
+          "recall_at_10_all": 0.00035255930087390767,
+          "recall_at_10_nonempty": 0.030170940170940172,
+          "recall_at_100_all": 0.0016703892861196234,
+          "recall_at_100_nonempty": 0.14294677544677548
+        },
+        "validation": {
+          "requests": 33375,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00018895070105793546,
+          "ndcg_at_10_nonempty": 0.016169819609765632,
+          "recall_at_100_all": 0.0003525593008739076,
+          "recall_at_100_nonempty": 0.03017094017094017,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 33375,
+            "min_items": 2,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -172800000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 55866110,
+            "mtime_ns": 1797638263436804500
+          },
+          "statistics": {
+            "user_item_event_pairs": 72673656,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -172801000000,
+            "items": 9893217,
+            "seconds": 381.371
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9761840,
+          "fallback_pool_items": 201744,
+          "segments": 1948,
+          "min_pool_size": 101,
+          "max_pool_size": 616,
+          "seconds": 46.913
+        },
+        "csv_sha256": "084aba0eed0295c2a051c56cf2c6fd2655c1800c424eff50103fe79f9adbc28b",
+        "seconds": 6.6
+      },
+      "view_all": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m48h\\manifest.json": {
+              "bytes": 2714,
+              "mtime_ns": 1797625448519133500
+            },
+            "artifacts\\validation\\m48h\\catalog.parquet": {
+              "bytes": 170477576,
+              "mtime_ns": 1797625447282040100
+            },
+            "artifacts\\validation\\m48h\\requests_sample.parquet": {
+              "bytes": 794101,
+              "mtime_ns": 1797625447991760500
+            },
+            "artifacts\\validation\\m48h\\blocked_pairs.parquet": {
+              "bytes": 22021106,
+              "mtime_ns": 1797625448494346300
+            },
+            "artifacts\\validation\\m48h\\targets_sample.parquet": {
+              "bytes": 10996,
+              "mtime_ns": 1797625448514488500
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "view_all",
+        "metrics": {
+          "requests": 33375,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "mean_candidates": 99.95499625468165,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "ndcg_at_10_all": 0.00015220402008804328,
+          "ndcg_at_10_nonempty": 0.013025151719072935,
+          "recall_at_10_all": 0.00029762796504369536,
+          "recall_at_10_nonempty": 0.02547008547008547,
+          "recall_at_100_all": 0.0011105890364317332,
+          "recall_at_100_nonempty": 0.09504079254079255
+        },
+        "validation": {
+          "requests": 33375,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00015220402008804328,
+          "ndcg_at_10_nonempty": 0.013025151719072935,
+          "recall_at_100_all": 0.00029762796504369536,
+          "recall_at_100_nonempty": 0.02547008547008547,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 33375,
+            "min_items": 2,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -172800000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 55866110,
+            "mtime_ns": 1797638263436804500
+          },
+          "statistics": {
+            "user_item_event_pairs": 72673656,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -172801000000,
+            "items": 9893217,
+            "seconds": 381.371
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9761840,
+          "fallback_pool_items": 201744,
+          "segments": 1948,
+          "min_pool_size": 101,
+          "max_pool_size": 616,
+          "seconds": 46.913
+        },
+        "csv_sha256": "3e2909669e20d3bf1ec6919b0ebbe4063a79f969c01c8baf21b47027c6148339",
+        "seconds": 24.744
+      },
+      "favorite_1d": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m48h\\manifest.json": {
+              "bytes": 2714,
+              "mtime_ns": 1797625448519133500
+            },
+            "artifacts\\validation\\m48h\\catalog.parquet": {
+              "bytes": 170477576,
+              "mtime_ns": 1797625447282040100
+            },
+            "artifacts\\validation\\m48h\\requests_sample.parquet": {
+              "bytes": 794101,
+              "mtime_ns": 1797625447991760500
+            },
+            "artifacts\\validation\\m48h\\blocked_pairs.parquet": {
+              "bytes": 22021106,
+              "mtime_ns": 1797625448494346300
+            },
+            "artifacts\\validation\\m48h\\targets_sample.parquet": {
+              "bytes": 10996,
+              "mtime_ns": 1797625448514488500
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "favorite_1d",
+        "metrics": {
+          "requests": 33375,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "mean_candidates": 99.95499625468165,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "ndcg_at_10_all": 0.0003411326598267605,
+          "ndcg_at_10_nonempty": 0.029193083389020855,
+          "recall_at_10_all": 0.0005682896379525593,
+          "recall_at_10_nonempty": 0.048632478632478625,
+          "recall_at_100_all": 0.0022092157530359774,
+          "recall_at_100_nonempty": 0.18905788655788652
+        },
+        "validation": {
+          "requests": 33375,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00034113265982676057,
+          "ndcg_at_10_nonempty": 0.02919308338902086,
+          "recall_at_100_all": 0.0005682896379525594,
+          "recall_at_100_nonempty": 0.04863247863247864,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 33375,
+            "min_items": 2,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -172800000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 55866110,
+            "mtime_ns": 1797638263436804500
+          },
+          "statistics": {
+            "user_item_event_pairs": 72673656,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -172801000000,
+            "items": 9893217,
+            "seconds": 381.371
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9761840,
+          "fallback_pool_items": 201744,
+          "segments": 1948,
+          "min_pool_size": 101,
+          "max_pool_size": 616,
+          "seconds": 46.913
+        },
+        "csv_sha256": "78661250b4fe520cd173d9352f58878674a1fc06c93ecbf5ab9508b4aa9e6bcf",
+        "seconds": 6.22
+      },
+      "favorite_7d": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m48h\\manifest.json": {
+              "bytes": 2714,
+              "mtime_ns": 1797625448519133500
+            },
+            "artifacts\\validation\\m48h\\catalog.parquet": {
+              "bytes": 170477576,
+              "mtime_ns": 1797625447282040100
+            },
+            "artifacts\\validation\\m48h\\requests_sample.parquet": {
+              "bytes": 794101,
+              "mtime_ns": 1797625447991760500
+            },
+            "artifacts\\validation\\m48h\\blocked_pairs.parquet": {
+              "bytes": 22021106,
+              "mtime_ns": 1797625448494346300
+            },
+            "artifacts\\validation\\m48h\\targets_sample.parquet": {
+              "bytes": 10996,
+              "mtime_ns": 1797625448514488500
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "favorite_7d",
+        "metrics": {
+          "requests": 33375,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "mean_candidates": 99.95499625468165,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "ndcg_at_10_all": 0.0002078979796228902,
+          "ndcg_at_10_nonempty": 0.017791269410035795,
+          "recall_at_10_all": 0.00043720349563046185,
+          "recall_at_10_nonempty": 0.03741452991452991,
+          "recall_at_100_all": 0.0016590095713691223,
+          "recall_at_100_nonempty": 0.1419729344729345
+        },
+        "validation": {
+          "requests": 33375,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00020789797962289023,
+          "ndcg_at_10_nonempty": 0.0177912694100358,
+          "recall_at_100_all": 0.0004372034956304619,
+          "recall_at_100_nonempty": 0.03741452991452991,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 33375,
+            "min_items": 2,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -172800000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 55866110,
+            "mtime_ns": 1797638263436804500
+          },
+          "statistics": {
+            "user_item_event_pairs": 72673656,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -172801000000,
+            "items": 9893217,
+            "seconds": 381.371
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9761840,
+          "fallback_pool_items": 201744,
+          "segments": 1948,
+          "min_pool_size": 101,
+          "max_pool_size": 616,
+          "seconds": 46.913
+        },
+        "csv_sha256": "27566ea9227610f6bb40ba31f8912f42e7e745bc1ebc9b9fbf9a6fcb368bede2",
+        "seconds": 6.674
+      },
+      "favorite_all": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m48h\\manifest.json": {
+              "bytes": 2714,
+              "mtime_ns": 1797625448519133500
+            },
+            "artifacts\\validation\\m48h\\catalog.parquet": {
+              "bytes": 170477576,
+              "mtime_ns": 1797625447282040100
+            },
+            "artifacts\\validation\\m48h\\requests_sample.parquet": {
+              "bytes": 794101,
+              "mtime_ns": 1797625447991760500
+            },
+            "artifacts\\validation\\m48h\\blocked_pairs.parquet": {
+              "bytes": 22021106,
+              "mtime_ns": 1797625448494346300
+            },
+            "artifacts\\validation\\m48h\\targets_sample.parquet": {
+              "bytes": 10996,
+              "mtime_ns": 1797625448514488500
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "favorite_all",
+        "metrics": {
+          "requests": 33375,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "mean_candidates": 99.95499625468165,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "ndcg_at_10_all": 0.00012212043026111648,
+          "ndcg_at_10_nonempty": 0.010450690666576314,
+          "recall_at_10_all": 0.00024144818976279652,
+          "recall_at_10_nonempty": 0.020662393162393163,
+          "recall_at_100_all": 0.0013712858926342073,
+          "recall_at_100_nonempty": 0.11735042735042735
+        },
+        "validation": {
+          "requests": 33375,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00012212043026111648,
+          "ndcg_at_10_nonempty": 0.010450690666576314,
+          "recall_at_100_all": 0.00024144818976279652,
+          "recall_at_100_nonempty": 0.020662393162393163,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 33375,
+            "min_items": 2,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -172800000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 55866110,
+            "mtime_ns": 1797638263436804500
+          },
+          "statistics": {
+            "user_item_event_pairs": 72673656,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -172801000000,
+            "items": 9893217,
+            "seconds": 381.371
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9761840,
+          "fallback_pool_items": 201744,
+          "segments": 1948,
+          "min_pool_size": 101,
+          "max_pool_size": 616,
+          "seconds": 46.913
+        },
+        "csv_sha256": "0fdc4c6ddeaa432778246c30db575533b3f99ad5de457530958aee81c455c361",
+        "seconds": 9.863
+      },
+      "contact_1d": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m48h\\manifest.json": {
+              "bytes": 2714,
+              "mtime_ns": 1797625448519133500
+            },
+            "artifacts\\validation\\m48h\\catalog.parquet": {
+              "bytes": 170477576,
+              "mtime_ns": 1797625447282040100
+            },
+            "artifacts\\validation\\m48h\\requests_sample.parquet": {
+              "bytes": 794101,
+              "mtime_ns": 1797625447991760500
+            },
+            "artifacts\\validation\\m48h\\blocked_pairs.parquet": {
+              "bytes": 22021106,
+              "mtime_ns": 1797625448494346300
+            },
+            "artifacts\\validation\\m48h\\targets_sample.parquet": {
+              "bytes": 10996,
+              "mtime_ns": 1797625448514488500
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "contact_1d",
+        "metrics": {
+          "requests": 33375,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "mean_candidates": 99.95499625468165,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "ndcg_at_10_all": 0.00034786993914894345,
+          "ndcg_at_10_nonempty": 0.029769639023323042,
+          "recall_at_10_all": 0.000675905118601748,
+          "recall_at_10_nonempty": 0.05784188034188035,
+          "recall_at_100_all": 0.002154556803995006,
+          "recall_at_100_nonempty": 0.18438034188034189
+        },
+        "validation": {
+          "requests": 33375,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00034786993914894335,
+          "ndcg_at_10_nonempty": 0.029769639023323035,
+          "recall_at_100_all": 0.0006759051186017478,
+          "recall_at_100_nonempty": 0.057841880341880335,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 33375,
+            "min_items": 2,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -172800000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 55866110,
+            "mtime_ns": 1797638263436804500
+          },
+          "statistics": {
+            "user_item_event_pairs": 72673656,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -172801000000,
+            "items": 9893217,
+            "seconds": 381.371
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9761840,
+          "fallback_pool_items": 201744,
+          "segments": 1948,
+          "min_pool_size": 101,
+          "max_pool_size": 616,
+          "seconds": 46.913
+        },
+        "csv_sha256": "9950c1fb8ed4dd57656a6e0d6f57e5c7b189eeb9da9c13b572aa582691c17e6d",
+        "seconds": 5.644
+      },
+      "contact_7d": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m48h\\manifest.json": {
+              "bytes": 2714,
+              "mtime_ns": 1797625448519133500
+            },
+            "artifacts\\validation\\m48h\\catalog.parquet": {
+              "bytes": 170477576,
+              "mtime_ns": 1797625447282040100
+            },
+            "artifacts\\validation\\m48h\\requests_sample.parquet": {
+              "bytes": 794101,
+              "mtime_ns": 1797625447991760500
+            },
+            "artifacts\\validation\\m48h\\blocked_pairs.parquet": {
+              "bytes": 22021106,
+              "mtime_ns": 1797625448494346300
+            },
+            "artifacts\\validation\\m48h\\targets_sample.parquet": {
+              "bytes": 10996,
+              "mtime_ns": 1797625448514488500
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "contact_7d",
+        "metrics": {
+          "requests": 33375,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "mean_candidates": 99.95499625468165,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "ndcg_at_10_all": 0.00021698647713558114,
+          "ndcg_at_10_nonempty": 0.018569035062564153,
+          "recall_at_10_all": 0.00038277153558052433,
+          "recall_at_10_nonempty": 0.03275641025641026,
+          "recall_at_100_all": 0.0019616312942155644,
+          "recall_at_100_nonempty": 0.16787037037037042
+        },
+        "validation": {
+          "requests": 33375,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00021698647713558117,
+          "ndcg_at_10_nonempty": 0.018569035062564156,
+          "recall_at_100_all": 0.00038277153558052433,
+          "recall_at_100_nonempty": 0.03275641025641026,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 33375,
+            "min_items": 2,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -172800000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 55866110,
+            "mtime_ns": 1797638263436804500
+          },
+          "statistics": {
+            "user_item_event_pairs": 72673656,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -172801000000,
+            "items": 9893217,
+            "seconds": 381.371
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9761840,
+          "fallback_pool_items": 201744,
+          "segments": 1948,
+          "min_pool_size": 101,
+          "max_pool_size": 616,
+          "seconds": 46.913
+        },
+        "csv_sha256": "11ba8793d73f1fc4df7d2844b7f6b4ae24cb22105680c8f75bab52e7a23cee7b",
+        "seconds": 6.112
+      },
+      "contact_all": {
+        "key": {
+          "inputs": {
+            "public_dataset\\history.parquet": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "artifacts\\validation\\m48h\\manifest.json": {
+              "bytes": 2714,
+              "mtime_ns": 1797625448519133500
+            },
+            "artifacts\\validation\\m48h\\catalog.parquet": {
+              "bytes": 170477576,
+              "mtime_ns": 1797625447282040100
+            },
+            "artifacts\\validation\\m48h\\requests_sample.parquet": {
+              "bytes": 794101,
+              "mtime_ns": 1797625447991760500
+            },
+            "artifacts\\validation\\m48h\\blocked_pairs.parquet": {
+              "bytes": 22021106,
+              "mtime_ns": 1797625448494346300
+            },
+            "artifacts\\validation\\m48h\\targets_sample.parquet": {
+              "bytes": 10996,
+              "mtime_ns": 1797625448514488500
+            }
+          },
+          "code": {
+            "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+            "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+            "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+            "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+          },
+          "sample": true,
+          "k": 100
+        },
+        "variant": "contact_all",
+        "metrics": {
+          "requests": 33375,
+          "short_predictions": 1,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "mean_candidates": 99.95499625468165,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "ndcg_at_10_all": 0.00019778515024295636,
+          "ndcg_at_10_nonempty": 0.016925844588099148,
+          "recall_at_10_all": 0.00032684144818976283,
+          "recall_at_10_nonempty": 0.027970085470085473,
+          "recall_at_100_all": 0.0014384292361820455,
+          "recall_at_100_nonempty": 0.12309634809634812
+        },
+        "validation": {
+          "requests": 33375,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "empty_predictions": 0,
+          "mean_recommendations": 9.999760299625468,
+          "max_recommendations": 10,
+          "ndcg_at_10_all": 0.00019778515024295633,
+          "ndcg_at_10_nonempty": 0.016925844588099148,
+          "recall_at_100_all": 0.0003268414481897628,
+          "recall_at_100_nonempty": 0.02797008547008547,
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+          "matches_reference_metrics": true,
+          "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+          "coverage": {
+            "requests": 33375,
+            "min_items": 2,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        },
+        "features": {
+          "key": {
+            "source": {
+              "bytes": 1742818267,
+              "mtime_ns": 1797622162364787400
+            },
+            "cutoff_us": -172800000000,
+            "duckdb": "1.4.3",
+            "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+          },
+          "artifact": {
+            "bytes": 55866110,
+            "mtime_ns": 1797638263436804500
+          },
+          "statistics": {
+            "user_item_event_pairs": 72673656,
+            "min_event_time_us": -2419200000000,
+            "max_event_time_us": -172801000000,
+            "items": 9893217,
+            "seconds": 381.371
+          }
+        },
+        "ranking": {
+          "scored_catalog_items": 9761840,
+          "fallback_pool_items": 201744,
+          "segments": 1948,
+          "min_pool_size": 101,
+          "max_pool_size": 616,
+          "seconds": 46.913
+        },
+        "csv_sha256": "a1d850e5eaa45892c74f15ed26e7c2fdb5eadddc7e153933ed84dba7fb343f77",
+        "seconds": 6.731
+      }
+    }
+  },
+  "duckdb": "1.4.3",
+  "selection": {
+    "variant": "favorite_1d",
+    "scores": [
+      {
+        "variant": "favorite_1d",
+        "requests": 66245,
+        "ndcg_at_10_all": 0.0003466674754700194,
+        "recall_at_100_all": 0.002120628886799918
+      },
+      {
+        "variant": "contact_1d",
+        "requests": 66245,
+        "ndcg_at_10_all": 0.0003221361486314053,
+        "recall_at_100_all": 0.001966609258102956
+      },
+      {
+        "variant": "view_1d",
+        "requests": 66245,
+        "ndcg_at_10_all": 0.0003055235852406297,
+        "recall_at_100_all": 0.0021745456680168735
+      },
+      {
+        "variant": "contact_all",
+        "requests": 66245,
+        "ndcg_at_10_all": 0.0002675266472639561,
+        "recall_at_100_all": 0.0014511558333733595
+      },
+      {
+        "variant": "contact_7d",
+        "requests": 66245,
+        "ndcg_at_10_all": 0.0002648674094189394,
+        "recall_at_100_all": 0.001817834927126195
+      },
+      {
+        "variant": "favorite_7d",
+        "requests": 66245,
+        "ndcg_at_10_all": 0.00025309687233243287,
+        "recall_at_100_all": 0.001562256270913528
+      },
+      {
+        "variant": "view_7d",
+        "requests": 66245,
+        "ndcg_at_10_all": 0.0002052710985473677,
+        "recall_at_100_all": 0.0015964193219080382
+      },
+      {
+        "variant": "favorite_all",
+        "requests": 66245,
+        "ndcg_at_10_all": 0.00018883282924114377,
+        "recall_at_100_all": 0.0012993852785535178
+      },
+      {
+        "variant": "view_all",
+        "requests": 66245,
+        "ndcg_at_10_all": 0.00017176841990655575,
+        "recall_at_100_all": 0.0011101771736536626
+      }
+    ],
+    "development_folds": [
+      "m72h",
+      "m48h"
+    ],
+    "rule": "Pooled macro NDCG@10 over all development sample requests; ties: pooled Recall@100, variant name.",
+    "selected_at_utc": "2026-12-18T23:59:54.748751+00:00",
+    "holdout_used_for_selection": false
+  },
+  "holdout": {
+    "key": {
+      "inputs": {
+        "public_dataset\\history.parquet": {
+          "bytes": 1742818267,
+          "mtime_ns": 1797622162364787400
+        },
+        "artifacts\\validation\\m24h\\manifest.json": {
+          "bytes": 2707,
+          "mtime_ns": 1797625624014353300
+        },
+        "artifacts\\validation\\m24h\\catalog.parquet": {
+          "bytes": 174572330,
+          "mtime_ns": 1797625622077189600
+        },
+        "artifacts\\validation\\m24h\\requests.parquet": {
+          "bytes": 12994743,
+          "mtime_ns": 1797625623323890100
+        },
+        "artifacts\\validation\\m24h\\blocked_pairs.parquet": {
+          "bytes": 22954438,
+          "mtime_ns": 1797625623978700700
+        },
+        "artifacts\\validation\\m24h\\targets.parquet": {
+          "bytes": 202259,
+          "mtime_ns": 1797625623999783800
+        }
+      },
+      "code": {
+        "baseline.py": "035a4d4e1939ff8e6617bd78155fbf4508b6b20c6f64a838cca02296b33071a2",
+        "popularity.py": "249674e88533b85cc083caca00d4d4762b391d385f7e425148c92fc5fb37f0e3",
+        "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b",
+        "metrics.py": "a5be20af333b21b06aa32f11f3410d28a8157021931faf87fc29e104ce7b0401"
+      },
+      "sample": false,
+      "k": 100
+    },
+    "variant": "favorite_1d",
+    "metrics": {
+      "requests": 535408,
+      "short_predictions": 15,
+      "empty_predictions": 0,
+      "mean_recommendations": 9.999779607327495,
+      "mean_candidates": 99.95707012222455,
+      "positive_requests": 7456,
+      "empty_target_requests": 527952,
+      "ndcg_at_10_all": 0.00035406951285727,
+      "ndcg_at_10_nonempty": 0.02542538220760263,
+      "recall_at_10_all": 0.000651238227620329,
+      "recall_at_10_nonempty": 0.04676477427222976,
+      "recall_at_100_all": 0.0024976414594947527,
+      "recall_at_100_nonempty": 0.17935316772333243
+    },
+    "validation": {
+      "requests": 535408,
+      "positive_requests": 7456,
+      "empty_target_requests": 527952,
+      "empty_predictions": 0,
+      "mean_recommendations": 9.999779607327495,
+      "max_recommendations": 10,
+      "ndcg_at_10_all": 0.00035406951285727,
+      "ndcg_at_10_nonempty": 0.02542538220760263,
+      "recall_at_100_all": 0.0006512382276203291,
+      "recall_at_100_nonempty": 0.04676477427222977,
+      "eligibility_checks": {
+        "duplicate_items": 0,
+        "anchor_items": 0,
+        "outside_catalog": 0,
+        "wrong_segments": 0,
+        "prior_contacts": 0
+      },
+      "aggregation": "macro_by_request; empty targets = 0 for all-request metrics",
+      "matches_reference_metrics": true,
+      "recall_note": "CSV contains top 10; SQL recall_at_100 here equals Recall@10. Actual Recall@100 is in metrics.",
+      "coverage": {
+        "requests": 535408,
+        "min_items": 1,
+        "max_items": 10,
+        "short_predictions": 15,
+        "empty_predictions": 0
+      }
+    },
+    "features": {
+      "key": {
+        "source": {
+          "bytes": 1742818267,
+          "mtime_ns": 1797622162364787400
+        },
+        "cutoff_us": -86400000000,
+        "duckdb": "1.4.3",
+        "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+      },
+      "artifact": {
+        "bytes": 57137633,
+        "mtime_ns": 1797638694143200100
+      },
+      "statistics": {
+        "user_item_event_pairs": 75633632,
+        "min_event_time_us": -2419200000000,
+        "max_event_time_us": -86401000000,
+        "items": 10124662,
+        "seconds": 293.862
+      }
+    },
+    "ranking": {
+      "scored_catalog_items": 10080629,
+      "fallback_pool_items": 252226,
+      "segments": 2234,
+      "min_pool_size": 101,
+      "max_pool_size": 1163,
+      "seconds": 42.57
+    },
+    "csv_sha256": "37f8269dac6021aef49be9bd412109da130314d5964ab2552900add3ff321551",
+    "seconds": 67.064
+  },
+  "submission": {
+    "variant": "favorite_1d",
+    "cutoff_us": 0,
+    "features": {
+      "key": {
+        "source": {
+          "bytes": 1742818267,
+          "mtime_ns": 1797622162364787400
+        },
+        "cutoff_us": 0,
+        "duckdb": "1.4.3",
+        "feature_code_sha256": "8fc635df4761ecc07c203f7662ca912919e0d596f08248b6cdb1299602b492b8"
+      },
+      "artifact": {
+        "bytes": 58344635,
+        "mtime_ns": 1797639127675651900
+      },
+      "statistics": {
+        "user_item_event_pairs": 78509525,
+        "min_event_time_us": -2419200000000,
+        "max_event_time_us": -1000000,
+        "items": 10349822,
+        "seconds": 311.746
+      }
+    },
+    "ranking": {
+      "scored_catalog_items": 18539621,
+      "fallback_pool_items": 239009,
+      "segments": 2227,
+      "min_pool_size": 101,
+      "max_pool_size": 356,
+      "seconds": 82.188
+    },
+    "metrics": {
+      "requests": 539098,
+      "short_predictions": 13,
+      "empty_predictions": 1,
+      "mean_recommendations": 9.999840474273695,
+      "mean_candidates": 99.9529102315349
+    },
+    "main_is_subset_of_extra": true,
+    "files": {
+      "answer.csv": {
+        "bytes": 4156753,
+        "sha256": "710ad1d9f4b2e27c432acd49ef3a4d783e6c8b297199ec7afaed571ff6b4ba66",
+        "checks": {
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "coverage": {
+            "requests": 31038,
+            "min_items": 3,
+            "max_items": 10,
+            "short_predictions": 1,
+            "empty_predictions": 0
+          }
+        }
+      },
+      "answer_extra.csv": {
+        "bytes": 72177576,
+        "sha256": "7fb1e4012135fa27fb7c590768b68701f243f2f5ab7b56fe1c99572ae27ba964",
+        "checks": {
+          "eligibility_checks": {
+            "duplicate_items": 0,
+            "anchor_items": 0,
+            "outside_catalog": 0,
+            "wrong_segments": 0,
+            "prior_contacts": 0
+          },
+          "coverage": {
+            "requests": 539098,
+            "min_items": 0,
+            "max_items": 10,
+            "short_predictions": 13,
+            "empty_predictions": 1
+          }
+        }
+      }
+    },
+    "catalog_assumption": "Provided catalog is the allowed active set; no explicit activity flag is available."
+  },
+  "submission_code_sha256": {
+    "baseline.py": "1216dea2c12165194ce2428fa9cae8115ba09faa793fa2a23ee887e5dc77c16b",
+    "popularity.py": "612ddc605c45c39604b439cef2b2b70f5f460effee4d378418012912eceb6557",
+    "evaluation.py": "237cc72ab6f3acb5d45b412b4fde52085b27264e0ea20bb58ebad9873f256f8b"
+  },
+  "completion_run_seconds": 220.949,
+  "completed_at_utc": "2026-12-19T00:20:40.886386+00:00"
+}

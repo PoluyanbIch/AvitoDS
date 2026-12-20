@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "folds": {
+    "m72h": {
+      "positive_requests": 427,
+      "hits": 248,
+      "recall_at_100_nonempty": 0.38795102243579993,
+      "baseline_recall_at_100_nonempty": 0.36726405912588583,
+      "delta_recall_at_100_nonempty": 0.020686963309914097,
+      "name": "m72h"
+    },
+    "m48h": {
+      "positive_requests": 390,
+      "hits": 251,
+      "recall_at_100_nonempty": 0.426118696118696,
+      "baseline_recall_at_100_nonempty": 0.40453749953749957,
+      "delta_recall_at_100_nonempty": 0.02158119658119645,
+      "name": "m48h"
+    }
+  },
+  "pooled": {
+    "requests": 66245,
+    "positive_requests": 817,
+    "baseline_recall_at_100_nonempty": 0.38505676629911634,
+    "trial_recall_at_100_nonempty": 0.40617059738846756,
+    "delta": 0.02111383108935122,
+    "threshold": 0.005,
+    "keep_trial": true
+  }
+}

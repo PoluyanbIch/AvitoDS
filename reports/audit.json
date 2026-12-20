@@ -1,0 +1,907 @@
+{
+  "created_at_utc": "2026-12-18T19:48:45.491440+00:00",
+  "duckdb_version": "1.4.3",
+  "memory_limit": "1500MB",
+  "threads": 2,
+  "files": {
+    "catalog": {
+      "bytes": 128118728,
+      "rows": 18702097,
+      "row_groups": 1472,
+      "schema": [
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "microcat_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "location_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "region_id",
+          "type": "INTEGER"
+        }
+      ]
+    },
+    "history": {
+      "bytes": 1742818267,
+      "rows": 103244454,
+      "row_groups": 16512,
+      "schema": [
+        {
+          "name": "user_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "event_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "event_time_offset_us",
+          "type": "BIGINT"
+        },
+        {
+          "name": "microcat_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "location_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "region_id",
+          "type": "INTEGER"
+        }
+      ]
+    },
+    "requests": {
+      "bytes": 632141,
+      "rows": 31038,
+      "row_groups": 1,
+      "schema": [
+        {
+          "name": "request_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "anchor_item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "anchor_view_offset_us",
+          "type": "BIGINT"
+        }
+      ]
+    },
+    "requests_extra": {
+      "bytes": 10694144,
+      "rows": 539098,
+      "row_groups": 2,
+      "schema": [
+        {
+          "name": "request_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "anchor_item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "anchor_view_offset_us",
+          "type": "BIGINT"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "catalog_nulls": {
+      "seconds": 0.926,
+      "sql": "SELECT count(*) AS rows, count(*) FILTER (WHERE \"item_id\" IS NULL) AS \"item_id_nulls\", count(*) FILTER (WHERE \"microcat_id\" IS NULL) AS \"microcat_id_nulls\", count(*) FILTER (WHERE \"location_id\" IS NULL) AS \"location_id_nulls\", count(*) FILTER (WHERE \"region_id\" IS NULL) AS \"region_id_nulls\" FROM catalog",
+      "rows": [
+        {
+          "rows": 18702097,
+          "item_id_nulls": 0,
+          "microcat_id_nulls": 0,
+          "location_id_nulls": 0,
+          "region_id_nulls": 159493
+        }
+      ]
+    },
+    "history_nulls": {
+      "seconds": 16.555,
+      "sql": "SELECT count(*) AS rows, count(*) FILTER (WHERE \"user_id\" IS NULL) AS \"user_id_nulls\", count(*) FILTER (WHERE \"item_id\" IS NULL) AS \"item_id_nulls\", count(*) FILTER (WHERE \"event_type\" IS NULL) AS \"event_type_nulls\", count(*) FILTER (WHERE \"event_time_offset_us\" IS NULL) AS \"event_time_offset_us_nulls\", count(*) FILTER (WHERE \"microcat_id\" IS NULL) AS \"microcat_id_nulls\", count(*) FILTER (WHERE \"location_id\" IS NULL) AS \"location_id_nulls\", count(*) FILTER (WHERE \"region_id\" IS NULL) AS \"region_id_nulls\" FROM history",
+      "rows": [
+        {
+          "rows": 103244454,
+          "user_id_nulls": 0,
+          "item_id_nulls": 0,
+          "event_type_nulls": 0,
+          "event_time_offset_us_nulls": 0,
+          "microcat_id_nulls": 0,
+          "location_id_nulls": 0,
+          "region_id_nulls": 698955
+        }
+      ]
+    },
+    "requests_nulls": {
+      "seconds": 0.012,
+      "sql": "SELECT count(*) AS rows, count(*) FILTER (WHERE \"request_id\" IS NULL) AS \"request_id_nulls\", count(*) FILTER (WHERE \"user_id\" IS NULL) AS \"user_id_nulls\", count(*) FILTER (WHERE \"anchor_item_id\" IS NULL) AS \"anchor_item_id_nulls\", count(*) FILTER (WHERE \"anchor_view_offset_us\" IS NULL) AS \"anchor_view_offset_us_nulls\" FROM requests",
+      "rows": [
+        {
+          "rows": 31038,
+          "request_id_nulls": 0,
+          "user_id_nulls": 0,
+          "anchor_item_id_nulls": 0,
+          "anchor_view_offset_us_nulls": 0
+        }
+      ]
+    },
+    "requests_extra_nulls": {
+      "seconds": 0.084,
+      "sql": "SELECT count(*) AS rows, count(*) FILTER (WHERE \"request_id\" IS NULL) AS \"request_id_nulls\", count(*) FILTER (WHERE \"user_id\" IS NULL) AS \"user_id_nulls\", count(*) FILTER (WHERE \"anchor_item_id\" IS NULL) AS \"anchor_item_id_nulls\", count(*) FILTER (WHERE \"anchor_view_offset_us\" IS NULL) AS \"anchor_view_offset_us_nulls\" FROM requests_extra",
+      "rows": [
+        {
+          "rows": 539098,
+          "request_id_nulls": 0,
+          "user_id_nulls": 0,
+          "anchor_item_id_nulls": 0,
+          "anchor_view_offset_us_nulls": 0
+        }
+      ]
+    },
+    "catalog_keys": {
+      "seconds": 5.149,
+      "sql": "\n        SELECT count(*) AS rows, count(DISTINCT item_id) AS unique_items,\n               count(DISTINCT microcat_id) AS microcats,\n               count(DISTINCT region_id) AS regions,\n               count(DISTINCT location_id) AS locations,\n               min(item_id) AS min_item_id, max(item_id) AS max_item_id\n        FROM catalog\n    ",
+      "rows": [
+        {
+          "rows": 18702097,
+          "unique_items": 18702097,
+          "microcats": 27,
+          "regions": 85,
+          "locations": 3943,
+          "min_item_id": -2147483648,
+          "max_item_id": 2147483572
+        }
+      ]
+    },
+    "history_events": {
+      "seconds": 7.004,
+      "sql": "\n        SELECT event_type, count(*) AS events,\n               min(event_time_offset_us) AS min_time_us,\n               max(event_time_offset_us) AS max_time_us\n        FROM history GROUP BY event_type ORDER BY events DESC\n    ",
+      "rows": [
+        {
+          "event_type": "view",
+          "events": 94147047,
+          "min_time_us": -2419200000000,
+          "max_time_us": -1000000
+        },
+        {
+          "event_type": "favorite",
+          "events": 7309630,
+          "min_time_us": -2419200000000,
+          "max_time_us": -1000000
+        },
+        {
+          "event_type": "first_text_message",
+          "events": 1787777,
+          "min_time_us": -2419199000000,
+          "max_time_us": -2000000
+        }
+      ]
+    },
+    "history_daily": {
+      "seconds": 7.664,
+      "sql": "\n        SELECT floor(event_time_offset_us / 86400000000)::INTEGER AS day_offset,\n               event_type, count(*) AS events\n        FROM history GROUP BY ALL ORDER BY day_offset, event_type\n    ",
+      "rows": [
+        {
+          "day_offset": -28,
+          "event_type": "favorite",
+          "events": 240618
+        },
+        {
+          "day_offset": -28,
+          "event_type": "first_text_message",
+          "events": 56731
+        },
+        {
+          "day_offset": -28,
+          "event_type": "view",
+          "events": 3044906
+        },
+        {
+          "day_offset": -27,
+          "event_type": "favorite",
+          "events": 238230
+        },
+        {
+          "day_offset": -27,
+          "event_type": "first_text_message",
+          "events": 56624
+        },
+        {
+          "day_offset": -27,
+          "event_type": "view",
+          "events": 3023622
+        },
+        {
+          "day_offset": -26,
+          "event_type": "favorite",
+          "events": 236739
+        },
+        {
+          "day_offset": -26,
+          "event_type": "first_text_message",
+          "events": 56106
+        },
+        {
+          "day_offset": -26,
+          "event_type": "view",
+          "events": 3011692
+        },
+        {
+          "day_offset": -25,
+          "event_type": "favorite",
+          "events": 228722
+        },
+        {
+          "day_offset": -25,
+          "event_type": "first_text_message",
+          "events": 54438
+        },
+        {
+          "day_offset": -25,
+          "event_type": "view",
+          "events": 2941523
+        },
+        {
+          "day_offset": -24,
+          "event_type": "favorite",
+          "events": 239725
+        },
+        {
+          "day_offset": -24,
+          "event_type": "first_text_message",
+          "events": 56180
+        },
+        {
+          "day_offset": -24,
+          "event_type": "view",
+          "events": 3089884
+        },
+        {
+          "day_offset": -23,
+          "event_type": "favorite",
+          "events": 253164
+        },
+        {
+          "day_offset": -23,
+          "event_type": "first_text_message",
+          "events": 57921
+        },
+        {
+          "day_offset": -23,
+          "event_type": "view",
+          "events": 3207251
+        },
+        {
+          "day_offset": -22,
+          "event_type": "favorite",
+          "events": 246905
+        },
+        {
+          "day_offset": -22,
+          "event_type": "first_text_message",
+          "events": 60279
+        },
+        {
+          "day_offset": -22,
+          "event_type": "view",
+          "events": 3182556
+        },
+        {
+          "day_offset": -21,
+          "event_type": "favorite",
+          "events": 258661
+        },
+        {
+          "day_offset": -21,
+          "event_type": "first_text_message",
+          "events": 62020
+        },
+        {
+          "day_offset": -21,
+          "event_type": "view",
+          "events": 3340544
+        },
+        {
+          "day_offset": -20,
+          "event_type": "favorite",
+          "events": 269537
+        },
+        {
+          "day_offset": -20,
+          "event_type": "first_text_message",
+          "events": 63278
+        },
+        {
+          "day_offset": -20,
+          "event_type": "view",
+          "events": 3399565
+        },
+        {
+          "day_offset": -19,
+          "event_type": "favorite",
+          "events": 259405
+        },
+        {
+          "day_offset": -19,
+          "event_type": "first_text_message",
+          "events": 62387
+        },
+        {
+          "day_offset": -19,
+          "event_type": "view",
+          "events": 3328579
+        },
+        {
+          "day_offset": -18,
+          "event_type": "favorite",
+          "events": 262235
+        },
+        {
+          "day_offset": -18,
+          "event_type": "first_text_message",
+          "events": 62127
+        },
+        {
+          "day_offset": -18,
+          "event_type": "view",
+          "events": 3377015
+        },
+        {
+          "day_offset": -17,
+          "event_type": "favorite",
+          "events": 276934
+        },
+        {
+          "day_offset": -17,
+          "event_type": "first_text_message",
+          "events": 63928
+        },
+        {
+          "day_offset": -17,
+          "event_type": "view",
+          "events": 3560334
+        },
+        {
+          "day_offset": -16,
+          "event_type": "favorite",
+          "events": 278898
+        },
+        {
+          "day_offset": -16,
+          "event_type": "first_text_message",
+          "events": 63992
+        },
+        {
+          "day_offset": -16,
+          "event_type": "view",
+          "events": 3521059
+        },
+        {
+          "day_offset": -15,
+          "event_type": "favorite",
+          "events": 264224
+        },
+        {
+          "day_offset": -15,
+          "event_type": "first_text_message",
+          "events": 64042
+        },
+        {
+          "day_offset": -15,
+          "event_type": "view",
+          "events": 3427385
+        },
+        {
+          "day_offset": -14,
+          "event_type": "favorite",
+          "events": 260644
+        },
+        {
+          "day_offset": -14,
+          "event_type": "first_text_message",
+          "events": 65820
+        },
+        {
+          "day_offset": -14,
+          "event_type": "view",
+          "events": 3399325
+        },
+        {
+          "day_offset": -13,
+          "event_type": "favorite",
+          "events": 257618
+        },
+        {
+          "day_offset": -13,
+          "event_type": "first_text_message",
+          "events": 64431
+        },
+        {
+          "day_offset": -13,
+          "event_type": "view",
+          "events": 3346207
+        },
+        {
+          "day_offset": -12,
+          "event_type": "favorite",
+          "events": 260512
+        },
+        {
+          "day_offset": -12,
+          "event_type": "first_text_message",
+          "events": 64236
+        },
+        {
+          "day_offset": -12,
+          "event_type": "view",
+          "events": 3349994
+        },
+        {
+          "day_offset": -11,
+          "event_type": "favorite",
+          "events": 257640
+        },
+        {
+          "day_offset": -11,
+          "event_type": "first_text_message",
+          "events": 63846
+        },
+        {
+          "day_offset": -11,
+          "event_type": "view",
+          "events": 3365419
+        },
+        {
+          "day_offset": -10,
+          "event_type": "favorite",
+          "events": 278266
+        },
+        {
+          "day_offset": -10,
+          "event_type": "first_text_message",
+          "events": 66636
+        },
+        {
+          "day_offset": -10,
+          "event_type": "view",
+          "events": 3572959
+        },
+        {
+          "day_offset": -9,
+          "event_type": "favorite",
+          "events": 274194
+        },
+        {
+          "day_offset": -9,
+          "event_type": "first_text_message",
+          "events": 66800
+        },
+        {
+          "day_offset": -9,
+          "event_type": "view",
+          "events": 3516510
+        },
+        {
+          "day_offset": -8,
+          "event_type": "favorite",
+          "events": 263978
+        },
+        {
+          "day_offset": -8,
+          "event_type": "first_text_message",
+          "events": 65341
+        },
+        {
+          "day_offset": -8,
+          "event_type": "view",
+          "events": 3415441
+        },
+        {
+          "day_offset": -7,
+          "event_type": "favorite",
+          "events": 265545
+        },
+        {
+          "day_offset": -7,
+          "event_type": "first_text_message",
+          "events": 69075
+        },
+        {
+          "day_offset": -7,
+          "event_type": "view",
+          "events": 3451769
+        },
+        {
+          "day_offset": -6,
+          "event_type": "favorite",
+          "events": 273818
+        },
+        {
+          "day_offset": -6,
+          "event_type": "first_text_message",
+          "events": 73696
+        },
+        {
+          "day_offset": -6,
+          "event_type": "view",
+          "events": 3517141
+        },
+        {
+          "day_offset": -5,
+          "event_type": "favorite",
+          "events": 270798
+        },
+        {
+          "day_offset": -5,
+          "event_type": "first_text_message",
+          "events": 71354
+        },
+        {
+          "day_offset": -5,
+          "event_type": "view",
+          "events": 3484603
+        },
+        {
+          "day_offset": -4,
+          "event_type": "favorite",
+          "events": 262760
+        },
+        {
+          "day_offset": -4,
+          "event_type": "first_text_message",
+          "events": 69949
+        },
+        {
+          "day_offset": -4,
+          "event_type": "view",
+          "events": 3431332
+        },
+        {
+          "day_offset": -3,
+          "event_type": "favorite",
+          "events": 279414
+        },
+        {
+          "day_offset": -3,
+          "event_type": "first_text_message",
+          "events": 69684
+        },
+        {
+          "day_offset": -3,
+          "event_type": "view",
+          "events": 3639684
+        },
+        {
+          "day_offset": -2,
+          "event_type": "favorite",
+          "events": 279913
+        },
+        {
+          "day_offset": -2,
+          "event_type": "first_text_message",
+          "events": 68866
+        },
+        {
+          "day_offset": -2,
+          "event_type": "view",
+          "events": 3636689
+        },
+        {
+          "day_offset": -1,
+          "event_type": "favorite",
+          "events": 270533
+        },
+        {
+          "day_offset": -1,
+          "event_type": "first_text_message",
+          "events": 67990
+        },
+        {
+          "day_offset": -1,
+          "event_type": "view",
+          "events": 3564059
+        }
+      ]
+    },
+    "history_entities": {
+      "seconds": 16.538,
+      "sql": "\n        SELECT count(DISTINCT user_id) AS users, count(DISTINCT item_id) AS items\n        FROM history\n    ",
+      "rows": [
+        {
+          "users": 2235923,
+          "items": 10349822
+        }
+      ]
+    },
+    "requests_keys": {
+      "seconds": 0.032,
+      "sql": "\n            SELECT count(*) AS rows, count(DISTINCT request_id) AS unique_request_ids,\n                   count(DISTINCT user_id) AS users,\n                   count(DISTINCT anchor_item_id) AS anchor_items,\n                   min(anchor_view_offset_us) AS min_time_us,\n                   max(anchor_view_offset_us) AS max_time_us,\n                   quantile_disc(anchor_view_offset_us, [0.1, 0.5, 0.9]) AS time_quantiles_us\n            FROM requests\n        ",
+      "rows": [
+        {
+          "rows": 31038,
+          "unique_request_ids": 31038,
+          "users": 11397,
+          "anchor_items": 28661,
+          "min_time_us": -21600000000,
+          "max_time_us": -1000000,
+          "time_quantiles_us": [
+            -19025000000,
+            -9694000000,
+            -1759000000
+          ]
+        }
+      ]
+    },
+    "requests_extra_keys": {
+      "seconds": 0.243,
+      "sql": "\n            SELECT count(*) AS rows, count(DISTINCT request_id) AS unique_request_ids,\n                   count(DISTINCT user_id) AS users,\n                   count(DISTINCT anchor_item_id) AS anchor_items,\n                   min(anchor_view_offset_us) AS min_time_us,\n                   max(anchor_view_offset_us) AS max_time_us,\n                   quantile_disc(anchor_view_offset_us, [0.1, 0.5, 0.9]) AS time_quantiles_us\n            FROM requests_extra\n        ",
+      "rows": [
+        {
+          "rows": 539098,
+          "unique_request_ids": 539098,
+          "users": 198659,
+          "anchor_items": 350574,
+          "min_time_us": -21600000000,
+          "max_time_us": -1000000,
+          "time_quantiles_us": [
+            -19086000000,
+            -9706000000,
+            -1651000000
+          ]
+        }
+      ]
+    },
+    "requests_subset": {
+      "seconds": 0.148,
+      "sql": "\n        SELECT count(*) AS missing_or_different_rows FROM (\n            SELECT * FROM requests EXCEPT SELECT * FROM requests_extra\n        )\n    ",
+      "rows": [
+        {
+          "missing_or_different_rows": 0
+        }
+      ]
+    },
+    "extra_hourly": {
+      "seconds": 0.02,
+      "sql": "\n        SELECT floor(anchor_view_offset_us / 3600000000)::INTEGER AS hour_offset,\n               count(*) AS requests\n        FROM requests_extra GROUP BY ALL ORDER BY hour_offset\n    ",
+      "rows": [
+        {
+          "hour_offset": -6,
+          "requests": 77473
+        },
+        {
+          "hour_offset": -5,
+          "requests": 79934
+        },
+        {
+          "hour_offset": -4,
+          "requests": 84551
+        },
+        {
+          "hour_offset": -3,
+          "requests": 90120
+        },
+        {
+          "hour_offset": -2,
+          "requests": 96764
+        },
+        {
+          "hour_offset": -1,
+          "requests": 110256
+        }
+      ]
+    },
+    "prepare_anchor_metadata": {
+      "seconds": 2.245,
+      "sql": "\n        CREATE OR REPLACE TABLE audit_anchors AS\n        SELECT r.*, c.item_id AS catalog_item_id, c.microcat_id, c.region_id, c.location_id\n        FROM requests_extra r LEFT JOIN catalog c ON c.item_id = r.anchor_item_id\n    ",
+      "rows": [
+        {
+          "Count": 539098
+        }
+      ]
+    },
+    "anchor_catalog_coverage": {
+      "seconds": 0.022,
+      "sql": "\n        SELECT count(*) AS requests,\n               count(*) FILTER (WHERE catalog_item_id IS NULL) AS missing_anchors,\n               count(DISTINCT (microcat_id, region_id)) AS requested_segments\n        FROM audit_anchors\n    ",
+      "rows": [
+        {
+          "requests": 539098,
+          "missing_anchors": 0,
+          "requested_segments": 2227
+        }
+      ]
+    },
+    "prepare_segments": {
+      "seconds": 0.775,
+      "sql": "\n        CREATE OR REPLACE TABLE audit_segments AS\n        SELECT microcat_id, region_id, count(*) AS items\n        FROM catalog GROUP BY ALL\n    ",
+      "rows": [
+        {
+          "Count": 2290
+        }
+      ]
+    },
+    "catalog_segments": {
+      "seconds": 0.004,
+      "sql": "\n        SELECT count(*) AS segments, min(items) AS min_items, max(items) AS max_items,\n               quantile_disc(items, [0.01, 0.1, 0.5, 0.9, 0.99]) AS item_quantiles,\n               count(*) FILTER (WHERE items < 11) AS segments_under_11,\n               count(*) FILTER (WHERE items < 101) AS segments_under_101\n        FROM audit_segments\n    ",
+      "rows": [
+        {
+          "segments": 2290,
+          "min_items": 1,
+          "max_items": 686971,
+          "item_quantiles": [
+            15,
+            213,
+            2464,
+            15662,
+            101335
+          ],
+          "segments_under_11": 21,
+          "segments_under_101": 134
+        }
+      ]
+    },
+    "request_capacity_before_contact_filter": {
+      "seconds": 0.048,
+      "sql": "\n        SELECT count(*) AS requests,\n               min(s.items - 1) AS min_candidates,\n               quantile_disc(s.items - 1, [0.01, 0.1, 0.5, 0.9, 0.99]) AS candidate_quantiles,\n               count(*) FILTER (WHERE s.items - 1 < 10) AS fewer_than_10,\n               count(*) FILTER (WHERE s.items - 1 < 100) AS fewer_than_100\n        FROM audit_anchors a JOIN audit_segments s USING (microcat_id, region_id)\n    ",
+      "rows": [
+        {
+          "requests": 539098,
+          "min_candidates": 0,
+          "candidate_quantiles": [
+            310,
+            1805,
+            15771,
+            134767,
+            562097
+          ],
+          "fewer_than_10": 13,
+          "fewer_than_100": 838
+        }
+      ]
+    },
+    "history_catalog_consistency": {
+      "seconds": 25.626,
+      "sql": "\n        SELECT count(*) AS events,\n               count(*) FILTER (WHERE c.item_id IS NULL) AS events_without_catalog_item,\n               count(*) FILTER (WHERE c.item_id IS NOT NULL AND\n                   h.microcat_id IS DISTINCT FROM c.microcat_id) AS microcat_mismatches,\n               count(*) FILTER (WHERE c.item_id IS NOT NULL AND\n                   h.region_id IS DISTINCT FROM c.region_id) AS region_mismatches,\n               count(*) FILTER (WHERE c.item_id IS NOT NULL AND\n                   h.location_id IS DISTINCT FROM c.location_id) AS location_mismatches\n        FROM history h LEFT JOIN catalog c USING (item_id)\n    ",
+      "rows": [
+        {
+          "events": 103244454,
+          "events_without_catalog_item": 26009428,
+          "microcat_mismatches": 49622,
+          "region_mismatches": 491442,
+          "location_mismatches": 633787
+        }
+      ]
+    },
+    "prepare_request_user_history": {
+      "seconds": 37.555,
+      "sql": "\n        CREATE OR REPLACE TABLE audit_user_history AS\n        SELECT h.* FROM history h SEMI JOIN (\n            SELECT DISTINCT user_id FROM requests_extra\n        ) r USING (user_id)\n    ",
+      "rows": [
+        {
+          "Count": 36823418
+        }
+      ]
+    },
+    "request_user_coverage": {
+      "seconds": 1.045,
+      "sql": "\n        SELECT count(*) AS request_users,\n               count(*) FILTER (WHERE h.user_id IS NULL) AS users_without_history\n        FROM (SELECT DISTINCT user_id FROM requests_extra) r\n        LEFT JOIN (SELECT DISTINCT user_id FROM audit_user_history) h USING (user_id)\n    ",
+      "rows": [
+        {
+          "request_users": 198659,
+          "users_without_history": 0
+        }
+      ]
+    },
+    "anchor_event_match": {
+      "seconds": 1.104,
+      "sql": "\n        SELECT count(DISTINCT r.request_id) AS matching_requests\n        FROM audit_user_history h JOIN requests_extra r\n        ON h.user_id = r.user_id AND h.item_id = r.anchor_item_id\n           AND h.event_time_offset_us = r.anchor_view_offset_us AND h.event_type = 'view'\n        WHERE h.event_time_offset_us >= (SELECT min(anchor_view_offset_us) FROM requests_extra)\n    ",
+      "rows": [
+        {
+          "matching_requests": 539098
+        }
+      ]
+    },
+    "request_history_order": {
+      "seconds": 0.436,
+      "sql": "\n        WITH last_views AS (\n            SELECT user_id, max(event_time_offset_us) AS last_view_us\n            FROM audit_user_history WHERE event_type = 'view'\n                AND event_time_offset_us >= (SELECT min(anchor_view_offset_us) FROM requests_extra)\n            GROUP BY user_id\n        )\n        SELECT count(*) AS requests,\n               count(*) FILTER (WHERE r.anchor_view_offset_us = h.last_view_us) AS anchors_at_last_view,\n               count(*) FILTER (WHERE r.anchor_view_offset_us < h.last_view_us) AS anchors_before_last_view\n        FROM requests_extra r JOIN last_views h USING (user_id)\n    ",
+      "rows": [
+        {
+          "requests": 539098,
+          "anchors_at_last_view": 208647,
+          "anchors_before_last_view": 330451
+        }
+      ]
+    },
+    "prepare_contacts": {
+      "seconds": 12.0,
+      "sql": "\n        CREATE OR REPLACE TABLE audit_contacts AS\n        SELECT user_id, item_id, min(event_time_offset_us) AS first_time_us,\n               count(*) AS events\n        FROM history WHERE event_type = 'first_text_message' GROUP BY user_id, item_id\n    ",
+      "rows": [
+        {
+          "Count": 1783594
+        }
+      ]
+    },
+    "contact_repeats": {
+      "seconds": 0.01,
+      "sql": "\n        SELECT count(*) AS unique_user_item_pairs, sum(events) AS contact_events,\n               sum(events - 1) AS repeated_contact_events, max(events) AS max_events_per_pair\n        FROM audit_contacts\n    ",
+      "rows": [
+        {
+          "unique_user_item_pairs": 1783594,
+          "contact_events": 1787777,
+          "repeated_contact_events": 4183,
+          "max_events_per_pair": 2106
+        }
+      ]
+    },
+    "request_anchor_already_contacted": {
+      "seconds": 0.127,
+      "sql": "\n        SELECT count(*) AS requests_with_contacted_anchor,\n               count(*) FILTER (WHERE c.first_time_us <= r.anchor_view_offset_us) AS by_anchor_time,\n               count(*) FILTER (WHERE c.first_time_us > r.anchor_view_offset_us) AS after_anchor_time\n        FROM requests_extra r JOIN audit_contacts c\n        ON r.user_id = c.user_id AND r.anchor_item_id = c.item_id\n    ",
+      "rows": [
+        {
+          "requests_with_contacted_anchor": 25556,
+          "by_anchor_time": 22927,
+          "after_anchor_time": 2629
+        }
+      ]
+    },
+    "request_capacity_after_contact_filter": {
+      "seconds": 1.877,
+      "sql": "\n        WITH contact_counts AS (\n            SELECT h.user_id, c.microcat_id, c.region_id, count(*) AS contacts\n            FROM audit_contacts h JOIN catalog c USING (item_id)\n            GROUP BY h.user_id, c.microcat_id, c.region_id\n        ), capacity AS (\n            SELECT a.request_id,\n                   s.items - 1 - coalesce(cc.contacts, 0)\n                   + CASE WHEN ac.item_id IS NOT NULL THEN 1 ELSE 0 END AS candidates\n            FROM audit_anchors a JOIN audit_segments s USING (microcat_id, region_id)\n            LEFT JOIN contact_counts cc USING (user_id, microcat_id, region_id)\n            LEFT JOIN audit_contacts ac ON ac.user_id = a.user_id AND ac.item_id = a.anchor_item_id\n        )\n        SELECT count(*) AS requests, min(candidates) AS min_candidates,\n               quantile_disc(candidates, [0.01, 0.1, 0.5, 0.9, 0.99]) AS candidate_quantiles,\n               count(*) FILTER (WHERE candidates < 10) AS fewer_than_10,\n               count(*) FILTER (WHERE candidates < 100) AS fewer_than_100\n        FROM capacity\n    ",
+      "rows": [
+        {
+          "requests": 539098,
+          "min_candidates": 0,
+          "candidate_quantiles": [
+            309,
+            1805,
+            15771,
+            134767,
+            562097
+          ],
+          "fewer_than_10": 13,
+          "fewer_than_100": 838
+        }
+      ]
+    },
+    "history_exact_duplicates": {
+      "seconds": 88.967,
+      "sql": "\n        SELECT count(*) AS duplicated_groups, coalesce(sum(n - 1), 0) AS extra_duplicate_rows,\n               coalesce(max(n), 1) AS max_copies\n        FROM (\n            SELECT user_id, item_id, event_type, event_time_offset_us,\n                   microcat_id, location_id, region_id, count(*) AS n\n            FROM history GROUP BY ALL HAVING count(*) > 1\n        )\n    ",
+      "rows": [
+        {
+          "duplicated_groups": 1619827,
+          "extra_duplicate_rows": 1746177,
+          "max_copies": 110
+        }
+      ]
+    }
+  },
+  "resumed_at_utc": [
+    "2026-12-18T19:53:33.456843+00:00"
+  ],
+  "completed_at_utc": "2026-12-18T19:55:19.458536+00:00"
+}

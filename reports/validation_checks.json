@@ -1,0 +1,134 @@
+{
+  "purpose": "scorer_integration_checks_not_model_quality",
+  "folds": {
+    "m72h": {
+      "status": "passed",
+      "empty": {
+        "requests": 32870,
+        "positive_requests": 427,
+        "empty_target_requests": 32443,
+        "empty_predictions": 32870,
+        "mean_recommendations": 0.0,
+        "max_recommendations": 0,
+        "ndcg_at_10_all": 0.0,
+        "ndcg_at_10_nonempty": 0.0,
+        "recall_at_100_all": 0.0,
+        "recall_at_100_nonempty": 0.0,
+        "eligibility_checks": {
+          "duplicate_items": 0,
+          "anchor_items": 0,
+          "outside_catalog": 0,
+          "wrong_segments": 0,
+          "prior_contacts": 0
+        },
+        "aggregation": "macro_by_request; empty targets = 0 for all-request metrics"
+      },
+      "oracle_from_targets": {
+        "requests": 32870,
+        "positive_requests": 427,
+        "empty_target_requests": 32443,
+        "empty_predictions": 32443,
+        "mean_recommendations": 0.021965317919075144,
+        "max_recommendations": 22,
+        "ndcg_at_10_all": 0.012990568907818679,
+        "ndcg_at_10_nonempty": 1.0,
+        "recall_at_100_all": 0.012990568907818679,
+        "recall_at_100_nonempty": 1.0,
+        "eligibility_checks": {
+          "duplicate_items": 0,
+          "anchor_items": 0,
+          "outside_catalog": 0,
+          "wrong_segments": 0,
+          "prior_contacts": 0
+        },
+        "aggregation": "macro_by_request; empty targets = 0 for all-request metrics"
+      }
+    },
+    "m48h": {
+      "status": "passed",
+      "empty": {
+        "requests": 33375,
+        "positive_requests": 390,
+        "empty_target_requests": 32985,
+        "empty_predictions": 33375,
+        "mean_recommendations": 0.0,
+        "max_recommendations": 0,
+        "ndcg_at_10_all": 0.0,
+        "ndcg_at_10_nonempty": 0.0,
+        "recall_at_100_all": 0.0,
+        "recall_at_100_nonempty": 0.0,
+        "eligibility_checks": {
+          "duplicate_items": 0,
+          "anchor_items": 0,
+          "outside_catalog": 0,
+          "wrong_segments": 0,
+          "prior_contacts": 0
+        },
+        "aggregation": "macro_by_request; empty targets = 0 for all-request metrics"
+      },
+      "oracle_from_targets": {
+        "requests": 33375,
+        "positive_requests": 390,
+        "empty_target_requests": 32985,
+        "empty_predictions": 32985,
+        "mean_recommendations": 0.018636704119850186,
+        "max_recommendations": 11,
+        "ndcg_at_10_all": 0.011685393258426966,
+        "ndcg_at_10_nonempty": 1.0,
+        "recall_at_100_all": 0.011685393258426966,
+        "recall_at_100_nonempty": 1.0,
+        "eligibility_checks": {
+          "duplicate_items": 0,
+          "anchor_items": 0,
+          "outside_catalog": 0,
+          "wrong_segments": 0,
+          "prior_contacts": 0
+        },
+        "aggregation": "macro_by_request; empty targets = 0 for all-request metrics"
+      }
+    },
+    "m24h": {
+      "status": "passed",
+      "empty": {
+        "requests": 31325,
+        "positive_requests": 435,
+        "empty_target_requests": 30890,
+        "empty_predictions": 31325,
+        "mean_recommendations": 0.0,
+        "max_recommendations": 0,
+        "ndcg_at_10_all": 0.0,
+        "ndcg_at_10_nonempty": 0.0,
+        "recall_at_100_all": 0.0,
+        "recall_at_100_nonempty": 0.0,
+        "eligibility_checks": {
+          "duplicate_items": 0,
+          "anchor_items": 0,
+          "outside_catalog": 0,
+          "wrong_segments": 0,
+          "prior_contacts": 0
+        },
+        "aggregation": "macro_by_request; empty targets = 0 for all-request metrics"
+      },
+      "oracle_from_targets": {
+        "requests": 31325,
+        "positive_requests": 435,
+        "empty_target_requests": 30890,
+        "empty_predictions": 30890,
+        "mean_recommendations": 0.023176376695929767,
+        "max_recommendations": 29,
+        "ndcg_at_10_all": 0.013886671987230646,
+        "ndcg_at_10_nonempty": 1.0,
+        "recall_at_100_all": 0.013886671987230646,
+        "recall_at_100_nonempty": 1.0,
+        "eligibility_checks": {
+          "duplicate_items": 0,
+          "anchor_items": 0,
+          "outside_catalog": 0,
+          "wrong_segments": 0,
+          "prior_contacts": 0
+        },
+        "aggregation": "macro_by_request; empty targets = 0 for all-request metrics"
+      }
+    }
+  }
+}

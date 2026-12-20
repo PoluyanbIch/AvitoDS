@@ -1,0 +1,26 @@
+{
+  "seen": {
+    "False": {
+      "targets": 8435,
+      "retrieved": 1707,
+      "top10": 565
+    },
+    "True": {
+      "targets": 3236,
+      "retrieved": 2607,
+      "top10": 2250
+    }
+  },
+  "favorited": {
+    "False": {
+      "targets": 10262,
+      "retrieved": 2962,
+      "top10": 1499
+    },
+    "True": {
+      "targets": 1409,
+      "retrieved": 1352,
+      "top10": 1316
+    }
+  }
+}

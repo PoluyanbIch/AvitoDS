@@ -1,0 +1,39 @@
+# Python and local environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+
+# Input data and generated experiment artifacts
+/public_dataset/*.parquet
+/artifacts/
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.snapshot
+catboost_info/
+
+# Temporary files and local settings
+*.tmp
+*.tmp.*
+*.log
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.codex/
+.agents/
+.aws/
+.DS_Store
+Thumbs.db
+
+# Submission CSVs, source code, reports and the small bundled model are included.
+!/answer.csv
+!/answer_extra.csv
+!/models/v2.cbm
+!/models/selection.json

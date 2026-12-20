@@ -1,0 +1,128 @@
+{
+  "created_at_utc": "2026-12-20T00:34:17.603572+00:00",
+  "duckdb_version": "1.4.3",
+  "folds": {
+    "m144h": {
+      "fold": {
+        "name": "m144h",
+        "cutoff_us": -518400000000,
+        "role": "additional_train",
+        "anchor_window_us": 21600000000,
+        "horizon_us": 86400000000
+      },
+      "sample_users": 12000,
+      "seed": 42,
+      "source": {
+        "bytes": 1742818267,
+        "mtime_ns": 1797622162364787400
+      },
+      "code_sha256": "fe1039c5243e8a69e873f1d329811c6c4522fb4eb7a118357f905ed827f30383",
+      "catalog_mode": "observed_asof",
+      "history_end_us": 0,
+      "status": "complete",
+      "history_path": "../../../../public_dataset/history.parquet",
+      "populations": {
+        "full": {
+          "requests": 519076,
+          "users": 197557,
+          "positive_requests": 7205,
+          "empty_target_requests": 511871,
+          "target_pairs": 11582,
+          "max_targets_per_request": 40,
+          "positive_request_fraction": 0.013880433693717298
+        },
+        "sample": {
+          "requests": 31928,
+          "users": 12000,
+          "positive_requests": 426,
+          "empty_target_requests": 31502,
+          "target_pairs": 658,
+          "max_targets_per_request": 14,
+          "positive_request_fraction": 0.013342520671510899
+        }
+      },
+      "data": {
+        "observed_items": 8973706,
+        "catalog_items": 8936011,
+        "blocked_user_item_pairs": 1364545,
+        "future_contact_pairs": 72999,
+        "future_contact_pairs_outside_catalog": 21549,
+        "feature_min_time_us": -2419200000000,
+        "feature_max_time_us": -518401000000,
+        "raw_feature_event_rows": 79912171
+      },
+      "checks": {
+        "invalid_catalog": 0,
+        "invalid_anchor_times": 0,
+        "duplicate_requests": 0,
+        "duplicate_user_segments": 0,
+        "future_blocks": 0,
+        "invalid_target_times": 0,
+        "duplicate_targets": 0,
+        "target_is_anchor": 0,
+        "previously_contacted_targets": 0,
+        "ineligible_targets": 0,
+        "missing_sample_user_requests": 0
+      },
+      "timings_seconds": {
+        "feature_history": 0.48,
+        "item_times_asof": 19.435,
+        "latest_item_events": 39.091,
+        "item_metadata_asof": 9.354,
+        "catalog": 3.58,
+        "recent_views": 38.146,
+        "requests": 2.353,
+        "past_contacts": 48.199,
+        "future_contacts_for_labels_only": 53.717,
+        "targets": 0.642,
+        "sample_users": 0.482,
+        "sample_requests": 0.152,
+        "sample_targets": 0.023
+      },
+      "files": {
+        "catalog.parquet": {
+          "bytes": 154513118
+        },
+        "requests.parquet": {
+          "bytes": 12600309
+        },
+        "requests_sample.parquet": {
+          "bytes": 768784
+        },
+        "blocked_pairs.parquet": {
+          "bytes": 18222929
+        },
+        "targets.parquet": {
+          "bytes": 199374
+        },
+        "targets_sample.parquet": {
+          "bytes": 11814
+        }
+      },
+      "elapsed_seconds": 244.147,
+      "completed_at_utc": "2026-12-20T00:38:21.754977+00:00"
+    }
+  },
+  "completed_at_utc": "2026-12-20T00:38:23.255662+00:00",
+  "resources": {
+    "elapsed_seconds": 260.843,
+    "process_peak_memory_bytes": 2188898304,
+    "workspace_bytes_before": 32851647959,
+    "workspace_bytes_after": 33007303786,
+    "workspace_disk_delta_bytes": 155655827,
+    "disk_free_bytes_before": 52799131648,
+    "disk_free_bytes_after": 52654333952,
+    "duckdb_memory_limit": "2500MB",
+    "duckdb_threads": 1,
+    "folds": {
+      "m144h": {
+        "source": {
+          "bytes": 1742818267,
+          "mtime_ns": 1797622162364787400
+        },
+        "seed": 42,
+        "role": "additional_train"
+      }
+    }
+  }
+}

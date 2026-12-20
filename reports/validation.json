@@ -1,0 +1,308 @@
+{
+  "created_at_utc": "2026-12-18T20:27:36.508588+00:00",
+  "catalog_mode": "observed_asof",
+  "duckdb_version": "1.4.3",
+  "folds": {
+    "m72h": {
+      "fold": {
+        "name": "m72h",
+        "cutoff_us": -259200000000,
+        "role": "development_train",
+        "anchor_window_us": 21600000000,
+        "horizon_us": 86400000000
+      },
+      "sample_users": 12000,
+      "seed": 42,
+      "source": {
+        "bytes": 1742818267,
+        "mtime_ns": 1797622162364787400
+      },
+      "code_sha256": "fe1039c5243e8a69e873f1d329811c6c4522fb4eb7a118357f905ed827f30383",
+      "catalog_mode": "observed_asof",
+      "history_end_us": 0,
+      "status": "complete",
+      "history_path": "../../../public_dataset/history.parquet",
+      "populations": {
+        "full": {
+          "requests": 548792,
+          "users": 199323,
+          "positive_requests": 7269,
+          "empty_target_requests": 541523,
+          "target_pairs": 11703,
+          "max_targets_per_request": 45,
+          "positive_request_fraction": 0.013245455473111853
+        },
+        "sample": {
+          "requests": 32870,
+          "users": 12000,
+          "positive_requests": 427,
+          "empty_target_requests": 32443,
+          "target_pairs": 722,
+          "max_targets_per_request": 22,
+          "positive_request_fraction": 0.012990568907818679
+        }
+      },
+      "data": {
+        "observed_items": 9652792,
+        "catalog_items": 9611685,
+        "blocked_user_item_pairs": 1577700,
+        "future_contact_pairs": 69404,
+        "future_contact_pairs_outside_catalog": 19817,
+        "feature_min_time_us": -2419200000000,
+        "feature_max_time_us": -259201000000,
+        "raw_feature_event_rows": 91367622
+      },
+      "checks": {
+        "invalid_catalog": 0,
+        "invalid_anchor_times": 0,
+        "duplicate_requests": 0,
+        "duplicate_user_segments": 0,
+        "future_blocks": 0,
+        "invalid_target_times": 0,
+        "duplicate_targets": 0,
+        "target_is_anchor": 0,
+        "previously_contacted_targets": 0,
+        "ineligible_targets": 0,
+        "missing_sample_user_requests": 0
+      },
+      "timings_seconds": {
+        "feature_history": 0.448,
+        "item_times_asof": 20.049,
+        "latest_item_events": 33.484,
+        "item_metadata_asof": 9.48,
+        "catalog": 3.258,
+        "recent_views": 16.463,
+        "requests": 2.03,
+        "past_contacts": 17.058,
+        "future_contacts_for_labels_only": 16.912,
+        "targets": 0.402,
+        "sample_users": 0.383,
+        "sample_requests": 0.095,
+        "sample_targets": 0.01
+      },
+      "files": {
+        "catalog.parquet": {
+          "bytes": 166344080
+        },
+        "requests.parquet": {
+          "bytes": 13262800
+        },
+        "requests_sample.parquet": {
+          "bytes": 783676
+        },
+        "blocked_pairs.parquet": {
+          "bytes": 21098353
+        },
+        "targets.parquet": {
+          "bytes": 201136
+        },
+        "targets_sample.parquet": {
+          "bytes": 12383
+        }
+      },
+      "elapsed_seconds": 134.676,
+      "completed_at_utc": "2026-12-18T20:21:39.901021+00:00"
+    },
+    "m48h": {
+      "fold": {
+        "name": "m48h",
+        "cutoff_us": -172800000000,
+        "role": "development_tune",
+        "anchor_window_us": 21600000000,
+        "horizon_us": 86400000000
+      },
+      "sample_users": 12000,
+      "seed": 42,
+      "source": {
+        "bytes": 1742818267,
+        "mtime_ns": 1797622162364787400
+      },
+      "code_sha256": "fe1039c5243e8a69e873f1d329811c6c4522fb4eb7a118357f905ed827f30383",
+      "catalog_mode": "observed_asof",
+      "history_end_us": 0,
+      "status": "complete",
+      "history_path": "../../../public_dataset/history.parquet",
+      "populations": {
+        "full": {
+          "requests": 591198,
+          "users": 213726,
+          "positive_requests": 7331,
+          "empty_target_requests": 583867,
+          "target_pairs": 11445,
+          "max_targets_per_request": 40,
+          "positive_request_fraction": 0.012400244926403675
+        },
+        "sample": {
+          "requests": 33375,
+          "users": 12000,
+          "positive_requests": 390,
+          "empty_target_requests": 32985,
+          "target_pairs": 622,
+          "max_targets_per_request": 11,
+          "positive_request_fraction": 0.011685393258426966
+        }
+      },
+      "data": {
+        "observed_items": 9893217,
+        "catalog_items": 9850949,
+        "blocked_user_item_pairs": 1647070,
+        "future_contact_pairs": 68695,
+        "future_contact_pairs_outside_catalog": 19060,
+        "feature_min_time_us": -2419200000000,
+        "feature_max_time_us": -172801000000,
+        "raw_feature_event_rows": 95356404
+      },
+      "checks": {
+        "invalid_catalog": 0,
+        "invalid_anchor_times": 0,
+        "duplicate_requests": 0,
+        "duplicate_user_segments": 0,
+        "future_blocks": 0,
+        "invalid_target_times": 0,
+        "duplicate_targets": 0,
+        "target_is_anchor": 0,
+        "previously_contacted_targets": 0,
+        "ineligible_targets": 0,
+        "missing_sample_user_requests": 0
+      },
+      "timings_seconds": {
+        "feature_history": 0.447,
+        "item_times_asof": 23.152,
+        "latest_item_events": 43.873,
+        "item_metadata_asof": 9.544,
+        "catalog": 3.231,
+        "recent_views": 17.416,
+        "requests": 2.252,
+        "past_contacts": 16.714,
+        "future_contacts_for_labels_only": 15.19,
+        "targets": 0.493,
+        "sample_users": 0.431,
+        "sample_requests": 0.115,
+        "sample_targets": 0.009
+      },
+      "files": {
+        "catalog.parquet": {
+          "bytes": 170477576
+        },
+        "requests.parquet": {
+          "bytes": 14286034
+        },
+        "requests_sample.parquet": {
+          "bytes": 794101
+        },
+        "blocked_pairs.parquet": {
+          "bytes": 22021106
+        },
+        "targets.parquet": {
+          "bytes": 198378
+        },
+        "targets_sample.parquet": {
+          "bytes": 10996
+        }
+      },
+      "elapsed_seconds": 148.624,
+      "completed_at_utc": "2026-12-18T20:24:08.517117+00:00"
+    },
+    "m24h": {
+      "fold": {
+        "name": "m24h",
+        "cutoff_us": -86400000000,
+        "role": "holdout",
+        "anchor_window_us": 21600000000,
+        "horizon_us": 86400000000
+      },
+      "sample_users": 12000,
+      "seed": 42,
+      "source": {
+        "bytes": 1742818267,
+        "mtime_ns": 1797622162364787400
+      },
+      "code_sha256": "fe1039c5243e8a69e873f1d329811c6c4522fb4eb7a118357f905ed827f30383",
+      "catalog_mode": "observed_asof",
+      "history_end_us": 0,
+      "status": "complete",
+      "history_path": "../../../public_dataset/history.parquet",
+      "populations": {
+        "full": {
+          "requests": 535408,
+          "users": 202915,
+          "positive_requests": 7456,
+          "empty_target_requests": 527952,
+          "target_pairs": 11671,
+          "max_targets_per_request": 39,
+          "positive_request_fraction": 0.013925828527029853
+        },
+        "sample": {
+          "requests": 31325,
+          "users": 12000,
+          "positive_requests": 435,
+          "empty_target_requests": 30890,
+          "target_pairs": 726,
+          "max_targets_per_request": 29,
+          "positive_request_fraction": 0.013886671987230646
+        }
+      },
+      "data": {
+        "observed_items": 10124662,
+        "catalog_items": 10081501,
+        "blocked_user_item_pairs": 1715740,
+        "future_contact_pairs": 67876,
+        "future_contact_pairs_outside_catalog": 17847,
+        "feature_min_time_us": -2419200000000,
+        "feature_max_time_us": -86401000000,
+        "raw_feature_event_rows": 99341872
+      },
+      "checks": {
+        "invalid_catalog": 0,
+        "invalid_anchor_times": 0,
+        "duplicate_requests": 0,
+        "duplicate_user_segments": 0,
+        "future_blocks": 0,
+        "invalid_target_times": 0,
+        "duplicate_targets": 0,
+        "target_is_anchor": 0,
+        "previously_contacted_targets": 0,
+        "ineligible_targets": 0,
+        "missing_sample_user_requests": 0
+      },
+      "timings_seconds": {
+        "feature_history": 0.483,
+        "item_times_asof": 25.489,
+        "latest_item_events": 48.227,
+        "item_metadata_asof": 10.035,
+        "catalog": 3.477,
+        "recent_views": 20.973,
+        "requests": 2.367,
+        "past_contacts": 23.374,
+        "future_contacts_for_labels_only": 22.461,
+        "targets": 0.524,
+        "sample_users": 0.408,
+        "sample_requests": 0.115,
+        "sample_targets": 0.011
+      },
+      "files": {
+        "catalog.parquet": {
+          "bytes": 174572330
+        },
+        "requests.parquet": {
+          "bytes": 12994743
+        },
+        "requests_sample.parquet": {
+          "bytes": 754112
+        },
+        "blocked_pairs.parquet": {
+          "bytes": 22954438
+        },
+        "targets.parquet": {
+          "bytes": 202259
+        },
+        "targets_sample.parquet": {
+          "bytes": 12432
+        }
+      },
+      "elapsed_seconds": 175.507,
+      "completed_at_utc": "2026-12-18T20:27:04.011353+00:00"
+    }
+  },
+  "completed_at_utc": "2026-12-18T20:27:36.556582+00:00"
+}

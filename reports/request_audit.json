@@ -1,0 +1,240 @@
+{
+  "anchor_missing_regions": {
+    "seconds": 0.16,
+    "sql": "\n        SELECT count(*) FILTER (WHERE region_id IS NULL) AS requests_without_region,\n               count(DISTINCT (user_id, anchor_item_id)) AS unique_user_anchor_pairs,\n               count(DISTINCT (user_id, microcat_id, region_id)) AS unique_user_segments\n        FROM audit_anchors\n    ",
+    "rows": [
+      {
+        "requests_without_region": 0,
+        "unique_user_anchor_pairs": 539098,
+        "unique_user_segments": 539098
+      }
+    ]
+  },
+  "missing_region_locations": {
+    "seconds": 1.418,
+    "sql": "\n        WITH missing_locations AS (\n            SELECT DISTINCT location_id FROM catalog WHERE region_id IS NULL\n        )\n        SELECT c.location_id, count(*) AS items,\n               count(*) FILTER (WHERE c.region_id IS NULL) AS missing_regions,\n               count(DISTINCT c.region_id) AS known_region_variants\n        FROM catalog c SEMI JOIN missing_locations m USING (location_id)\n        GROUP BY c.location_id ORDER BY items DESC\n    ",
+    "rows": [
+      {
+        "location_id": -321407679,
+        "items": 159493,
+        "missing_regions": 159493,
+        "known_region_variants": 0
+      }
+    ]
+  },
+  "request_anchor_latest_view": {
+    "seconds": 1.728,
+    "sql": "\n        WITH last_views AS (\n            SELECT user_id, item_id, max(event_time_offset_us) AS last_view_us\n            FROM audit_user_history WHERE event_type = 'view'\n                AND event_time_offset_us >= (SELECT min(anchor_view_offset_us) FROM requests_extra)\n            GROUP BY user_id, item_id\n        )\n        SELECT count(*) AS requests,\n               count(*) FILTER (WHERE r.anchor_view_offset_us = h.last_view_us) AS latest_for_user_item,\n               count(*) FILTER (WHERE r.anchor_view_offset_us < h.last_view_us) AS older_than_latest\n        FROM requests_extra r JOIN last_views h ON r.user_id = h.user_id AND r.anchor_item_id = h.item_id\n    ",
+    "rows": [
+      {
+        "requests": 539098,
+        "latest_for_user_item": 539098,
+        "older_than_latest": 0
+      }
+    ]
+  },
+  "anchor_event_metadata": {
+    "seconds": 1.349,
+    "sql": "\n        SELECT count(*) AS matching_event_rows,\n               count(*) FILTER (WHERE h.microcat_id IS DISTINCT FROM a.microcat_id) AS microcat_mismatches,\n               count(*) FILTER (WHERE h.region_id IS DISTINCT FROM a.region_id) AS region_mismatches,\n               count(*) FILTER (WHERE h.location_id IS DISTINCT FROM a.location_id) AS location_mismatches\n        FROM audit_anchors a JOIN audit_user_history h\n        ON h.user_id = a.user_id AND h.item_id = a.anchor_item_id\n           AND h.event_time_offset_us = a.anchor_view_offset_us AND h.event_type = 'view'\n        WHERE h.event_time_offset_us >= (SELECT min(anchor_view_offset_us) FROM requests_extra)\n    ",
+    "rows": [
+      {
+        "matching_event_rows": 546979,
+        "microcat_mismatches": 312,
+        "region_mismatches": 2534,
+        "location_mismatches": 3399
+      }
+    ]
+  },
+  "request_counts_per_user": {
+    "seconds": 0.041,
+    "sql": "\n        SELECT count(*) AS users, min(n) AS min_requests, max(n) AS max_requests,\n               quantile_disc(n, [0.1, 0.5, 0.9, 0.99]) AS request_quantiles\n        FROM (SELECT user_id, count(*) AS n FROM requests_extra GROUP BY user_id)\n    ",
+    "rows": [
+      {
+        "users": 198659,
+        "min_requests": 1,
+        "max_requests": 78,
+        "request_quantiles": [
+          1,
+          1,
+          6,
+          20
+        ]
+      }
+    ]
+  },
+  "repeated_contacts_detail": {
+    "seconds": 11.836,
+    "sql": "\n        SELECT h.user_id, h.item_id, count(*) AS events,\n               count(DISTINCT h.event_time_offset_us) AS unique_times,\n               min(h.event_time_offset_us) AS first_time_us,\n               max(h.event_time_offset_us) AS last_time_us\n        FROM history h SEMI JOIN (\n            SELECT user_id, item_id FROM audit_contacts WHERE events > 1\n        ) c USING (user_id, item_id)\n        WHERE h.event_type = 'first_text_message'\n        GROUP BY h.user_id, h.item_id ORDER BY events DESC LIMIT 10\n    ",
+    "rows": [
+      {
+        "user_id": 1092281293,
+        "item_id": -1270234956,
+        "events": 2106,
+        "unique_times": 2106,
+        "first_time_us": -674625000000,
+        "last_time_us": -402000000
+      },
+      {
+        "user_id": 1092281293,
+        "item_id": 400877536,
+        "events": 144,
+        "unique_times": 144,
+        "first_time_us": -1215437000000,
+        "last_time_us": -6261000000
+      },
+      {
+        "user_id": 1092281293,
+        "item_id": -603900216,
+        "events": 56,
+        "unique_times": 56,
+        "first_time_us": -633229000000,
+        "last_time_us": -318801000000
+      },
+      {
+        "user_id": 1092281293,
+        "item_id": -1308152467,
+        "events": 47,
+        "unique_times": 47,
+        "first_time_us": -633060000000,
+        "last_time_us": -90181000000
+      },
+      {
+        "user_id": 1092281293,
+        "item_id": 299562307,
+        "events": 28,
+        "unique_times": 28,
+        "first_time_us": -590094000000,
+        "last_time_us": -1560000000
+      },
+      {
+        "user_id": 1092281293,
+        "item_id": -1332923295,
+        "events": 20,
+        "unique_times": 20,
+        "first_time_us": -632486000000,
+        "last_time_us": -94380000000
+      },
+      {
+        "user_id": 995557167,
+        "item_id": 853290064,
+        "events": 17,
+        "unique_times": 17,
+        "first_time_us": -2178285000000,
+        "last_time_us": -29608000000
+      },
+      {
+        "user_id": 995557167,
+        "item_id": -1291646000,
+        "events": 17,
+        "unique_times": 17,
+        "first_time_us": -780599000000,
+        "last_time_us": -417958000000
+      },
+      {
+        "user_id": 1092281293,
+        "item_id": -432552060,
+        "events": 15,
+        "unique_times": 15,
+        "first_time_us": -599345000000,
+        "last_time_us": -364315000000
+      },
+      {
+        "user_id": 1092281293,
+        "item_id": 1108216952,
+        "events": 15,
+        "unique_times": 15,
+        "first_time_us": -528972000000,
+        "last_time_us": -625000000
+      }
+    ]
+  },
+  "user_activity_distribution": {
+    "seconds": 7.06,
+    "sql": "\n        SELECT count(*) AS users, min(n) AS min_events, max(n) AS max_events,\n               quantile_disc(n, [0.1, 0.5, 0.9, 0.99, 0.999]) AS event_quantiles\n        FROM (SELECT user_id, count(*) AS n FROM history GROUP BY user_id)\n    ",
+    "rows": [
+      {
+        "users": 2235923,
+        "min_events": 1,
+        "max_events": 22899,
+        "event_quantiles": [
+          1,
+          9,
+          105,
+          595,
+          1804
+        ]
+      }
+    ]
+  },
+  "main_sample_by_user": {
+    "seconds": 0.08,
+    "sql": "\n        SELECT count(*) AS extra_requests_for_main_users,\n               count(*) FILTER (WHERE r.request_id IS NULL) AS absent_from_main\n        FROM requests_extra e\n        SEMI JOIN (SELECT DISTINCT user_id FROM requests) u ON e.user_id = u.user_id\n        LEFT JOIN requests r USING (request_id)\n    ",
+    "rows": [
+      {
+        "extra_requests_for_main_users": 31038,
+        "absent_from_main": 0
+      }
+    ]
+  },
+  "prepare_recent_views": {
+    "seconds": 7.241,
+    "sql": "\n        CREATE OR REPLACE TABLE audit_recent_views AS\n        SELECT user_id, item_id, max(event_time_offset_us) AS last_view_us, count(*) AS views\n        FROM history WHERE event_type = 'view' AND event_time_offset_us >= -21600000000\n        GROUP BY user_id, item_id\n    ",
+    "rows": [
+      {
+        "Count": 929607
+      }
+    ]
+  },
+  "recent_views_coverage": {
+    "seconds": 1.759,
+    "sql": "\n        SELECT count(*) AS recent_user_item_pairs, sum(v.views) AS views,\n               count(DISTINCT v.user_id) AS recent_users,\n               count(*) FILTER (WHERE c.item_id IS NULL) AS missing_catalog,\n               count(*) FILTER (WHERE c.item_id IS NOT NULL AND c.region_id IS NULL) AS missing_region,\n               count(*) FILTER (WHERE r.request_id IS NOT NULL) AS matching_requests,\n               count(*) FILTER (WHERE r.request_id IS NULL AND c.item_id IS NOT NULL\n                                     AND c.region_id IS NOT NULL) AS eligible_pairs_without_request\n        FROM audit_recent_views v\n        LEFT JOIN catalog c USING (item_id)\n        LEFT JOIN requests_extra r ON r.user_id = v.user_id AND r.anchor_item_id = v.item_id\n    ",
+    "rows": [
+      {
+        "recent_user_item_pairs": 929607,
+        "views": 1113397,
+        "recent_users": 200649,
+        "missing_catalog": 2928,
+        "missing_region": 6888,
+        "matching_requests": 539098,
+        "eligible_pairs_without_request": 380693
+      }
+    ]
+  },
+  "recent_unrequested_pairs": {
+    "seconds": 1.725,
+    "sql": "\n        SELECT count(*) AS pairs,\n               count(*) FILTER (WHERE ac.item_id IS NOT NULL) AS already_contacted,\n               count(*) FILTER (WHERE s.items <= 1) AS no_other_segment_items,\n               count(*) FILTER (WHERE u.user_id IS NOT NULL) AS users_with_other_requests\n        FROM audit_recent_views v JOIN catalog c USING (item_id)\n        JOIN audit_segments s USING (microcat_id, region_id)\n        LEFT JOIN requests_extra r ON r.user_id = v.user_id AND r.anchor_item_id = v.item_id\n        LEFT JOIN audit_contacts ac ON ac.user_id = v.user_id AND ac.item_id = v.item_id\n        LEFT JOIN (SELECT DISTINCT user_id FROM requests_extra) u ON u.user_id = v.user_id\n        WHERE r.request_id IS NULL\n    ",
+    "rows": [
+      {
+        "pairs": 380693,
+        "already_contacted": 18807,
+        "no_other_segment_items": 0,
+        "users_with_other_requests": 380693
+      }
+    ]
+  },
+  "request_selection_rule": {
+    "seconds": 1.739,
+    "sql": "\n        WITH eligible AS (\n            SELECT v.*, c.microcat_id, c.region_id\n            FROM audit_recent_views v JOIN catalog c USING (item_id)\n            WHERE c.region_id IS NOT NULL\n        ), last_by_segment AS (\n            SELECT user_id, microcat_id, region_id, max(last_view_us) AS last_time_us\n            FROM eligible GROUP BY user_id, microcat_id, region_id\n        ), latest AS (\n            SELECT e.user_id, e.microcat_id, e.region_id, s.last_time_us,\n                   count(*) AS tied_anchor_items\n            FROM eligible e JOIN last_by_segment s USING (user_id, microcat_id, region_id)\n            WHERE e.last_view_us = s.last_time_us\n            GROUP BY e.user_id, e.microcat_id, e.region_id, s.last_time_us\n        )\n        SELECT count(*) AS expected_segments,\n               count(*) FILTER (WHERE a.request_id IS NULL) AS segments_without_request,\n               count(*) FILTER (WHERE a.anchor_view_offset_us < l.last_time_us) AS earlier_anchor_times,\n               count(*) FILTER (WHERE a.anchor_view_offset_us > l.last_time_us) AS later_anchor_times,\n               count(*) FILTER (WHERE l.tied_anchor_items > 1) AS tied_latest_view_segments\n        FROM latest l LEFT JOIN audit_anchors a USING (user_id, microcat_id, region_id)\n    ",
+    "rows": [
+      {
+        "expected_segments": 539098,
+        "segments_without_request": 0,
+        "earlier_anchor_times": 0,
+        "later_anchor_times": 0,
+        "tied_latest_view_segments": 12242
+      }
+    ]
+  },
+  "anchor_tie_break": {
+    "seconds": 1.814,
+    "sql": "\n        WITH tied_items AS (\n            SELECT a.request_id, a.anchor_item_id, min(v.item_id) AS min_item,\n                   max(v.item_id) AS max_item, count(*) AS tied_items\n            FROM audit_recent_views v JOIN catalog c USING (item_id)\n            JOIN audit_anchors a ON a.user_id = v.user_id AND a.microcat_id = c.microcat_id\n               AND a.region_id = c.region_id AND a.anchor_view_offset_us = v.last_view_us\n            GROUP BY a.request_id, a.anchor_item_id HAVING count(*) > 1\n        )\n        SELECT count(*) AS tied_requests,\n               count(*) FILTER (WHERE anchor_item_id = min_item) AS selected_min_item_id,\n               count(*) FILTER (WHERE anchor_item_id = max_item) AS selected_max_item_id,\n               max(tied_items) AS max_tied_items\n        FROM tied_items\n    ",
+    "rows": [
+      {
+        "tied_requests": 12242,
+        "selected_min_item_id": 5724,
+        "selected_max_item_id": 5801,
+        "max_tied_items": 20
+      }
+    ]
+  }
+}

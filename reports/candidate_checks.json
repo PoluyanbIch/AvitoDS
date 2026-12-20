@@ -1,0 +1,72 @@
+{
+  "config": "recent20_graph60_pop",
+  "folds": {
+    "m72h": {
+      "status": "complete",
+      "part_files": 24,
+      "requests": 32870,
+      "candidates": 3285925,
+      "positive_pairs_top100": 237,
+      "requests_with_hit": 193,
+      "hit_pairs_by_retrieval_source": {
+        "recent": 118,
+        "graph": 78,
+        "popularity": 41
+      },
+      "rankable_requests": {
+        "both_positive_and_negative": 193,
+        "with_positive": 193,
+        "with_negative": 32870
+      }
+    },
+    "m48h": {
+      "status": "complete",
+      "part_files": 29,
+      "requests": 33375,
+      "candidates": 3335998,
+      "positive_pairs_top100": 238,
+      "requests_with_hit": 187,
+      "hit_pairs_by_retrieval_source": {
+        "recent": 135,
+        "graph": 74,
+        "popularity": 29
+      },
+      "rankable_requests": {
+        "both_positive_and_negative": 187,
+        "with_positive": 187,
+        "with_negative": 33375
+      }
+    },
+    "m24h": {
+      "status": "complete",
+      "part_files": 271,
+      "requests": 535408,
+      "candidates": 53517815,
+      "positive_pairs_top100": 4164,
+      "requests_with_hit": 3505,
+      "hit_pairs_by_retrieval_source": {
+        "recent": 2321,
+        "graph": 1255,
+        "popularity": 588
+      },
+      "rankable_requests": {
+        "both_positive_and_negative": 3505,
+        "with_positive": 3505,
+        "with_negative": 535408
+      }
+    },
+    "submission": {
+      "status": "complete",
+      "part_files": 271,
+      "main_requests": 31038,
+      "extra_requests": 539098,
+      "candidates": 53884414,
+      "requests_with_candidates": 539097,
+      "main_requests_without_candidates": 0,
+      "requests_missing_from_extra_file": 0,
+      "extra_file_ids_missing_from_requests_file": 0,
+      "unknown_candidate_requests": 0,
+      "empty_predictions": 1
+    }
+  }
+}

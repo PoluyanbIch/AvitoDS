@@ -1,0 +1,236 @@
+{
+  "created_at_utc": "2026-12-19T20:46:14.712879+00:00",
+  "duckdb_version": "1.4.3",
+  "folds": {
+    "m120h": {
+      "fold": {
+        "name": "m120h",
+        "cutoff_us": -432000000000,
+        "role": "additional_train",
+        "anchor_window_us": 21600000000,
+        "horizon_us": 86400000000
+      },
+      "sample_users": 12000,
+      "seed": 42,
+      "source": {
+        "bytes": 1742818267,
+        "mtime_ns": 1797622162364787400
+      },
+      "code_sha256": "fe1039c5243e8a69e873f1d329811c6c4522fb4eb7a118357f905ed827f30383",
+      "catalog_mode": "observed_asof",
+      "history_end_us": 0,
+      "status": "complete",
+      "history_path": "../../../../public_dataset/history.parquet",
+      "populations": {
+        "full": {
+          "requests": 531451,
+          "users": 200777,
+          "positive_requests": 7363,
+          "empty_target_requests": 524088,
+          "target_pairs": 12031,
+          "max_targets_per_request": 29,
+          "positive_request_fraction": 0.013854522806429943
+        },
+        "sample": {
+          "requests": 31344,
+          "users": 12000,
+          "positive_requests": 445,
+          "empty_target_requests": 30899,
+          "target_pairs": 716,
+          "max_targets_per_request": 15,
+          "positive_request_fraction": 0.014197294538029606
+        }
+      },
+      "data": {
+        "observed_items": 9206871,
+        "catalog_items": 9168026,
+        "blocked_user_item_pairs": 1437513,
+        "future_contact_pairs": 70867,
+        "future_contact_pairs_outside_catalog": 19217,
+        "feature_min_time_us": -2419200000000,
+        "feature_max_time_us": -432001000000,
+        "raw_feature_event_rows": 83776826
+      },
+      "checks": {
+        "invalid_catalog": 0,
+        "invalid_anchor_times": 0,
+        "duplicate_requests": 0,
+        "duplicate_user_segments": 0,
+        "future_blocks": 0,
+        "invalid_target_times": 0,
+        "duplicate_targets": 0,
+        "target_is_anchor": 0,
+        "previously_contacted_targets": 0,
+        "ineligible_targets": 0,
+        "missing_sample_user_requests": 0
+      },
+      "timings_seconds": {
+        "feature_history": 0.605,
+        "item_times_asof": 22.584,
+        "latest_item_events": 46.953,
+        "item_metadata_asof": 10.488,
+        "catalog": 3.796,
+        "recent_views": 34.185,
+        "requests": 2.877,
+        "past_contacts": 25.377,
+        "future_contacts_for_labels_only": 22.658,
+        "targets": 0.477,
+        "sample_users": 0.434,
+        "sample_requests": 0.125,
+        "sample_targets": 0.02
+      },
+      "files": {
+        "catalog.parquet": {
+          "bytes": 158567143
+        },
+        "requests.parquet": {
+          "bytes": 12877256
+        },
+        "requests_sample.parquet": {
+          "bytes": 753785
+        },
+        "blocked_pairs.parquet": {
+          "bytes": 19207223
+        },
+        "targets.parquet": {
+          "bytes": 205687
+        },
+        "targets_sample.parquet": {
+          "bytes": 12538
+        }
+      },
+      "elapsed_seconds": 190.524,
+      "completed_at_utc": "2026-12-19T20:49:25.244052+00:00"
+    },
+    "m96h": {
+      "fold": {
+        "name": "m96h",
+        "cutoff_us": -345600000000,
+        "role": "additional_train",
+        "anchor_window_us": 21600000000,
+        "horizon_us": 86400000000
+      },
+      "sample_users": 12000,
+      "seed": 42,
+      "source": {
+        "bytes": 1742818267,
+        "mtime_ns": 1797622162364787400
+      },
+      "code_sha256": "fe1039c5243e8a69e873f1d329811c6c4522fb4eb7a118357f905ed827f30383",
+      "catalog_mode": "observed_asof",
+      "history_end_us": 0,
+      "status": "complete",
+      "history_path": "../../../../public_dataset/history.parquet",
+      "populations": {
+        "full": {
+          "requests": 514059,
+          "users": 195467,
+          "positive_requests": 7071,
+          "empty_target_requests": 506988,
+          "target_pairs": 11824,
+          "max_targets_per_request": 36,
+          "positive_request_fraction": 0.013755230430748222
+        },
+        "sample": {
+          "requests": 31583,
+          "users": 12000,
+          "positive_requests": 423,
+          "empty_target_requests": 31160,
+          "target_pairs": 700,
+          "max_targets_per_request": 35,
+          "positive_request_fraction": 0.013393281195579901
+        }
+      },
+      "data": {
+        "observed_items": 9429565,
+        "catalog_items": 9389678,
+        "blocked_user_item_pairs": 1508351,
+        "future_contact_pairs": 69386,
+        "future_contact_pairs_outside_catalog": 19251,
+        "feature_min_time_us": -2419200000000,
+        "feature_max_time_us": -345601000000,
+        "raw_feature_event_rows": 87603581
+      },
+      "checks": {
+        "invalid_catalog": 0,
+        "invalid_anchor_times": 0,
+        "duplicate_requests": 0,
+        "duplicate_user_segments": 0,
+        "future_blocks": 0,
+        "invalid_target_times": 0,
+        "duplicate_targets": 0,
+        "target_is_anchor": 0,
+        "previously_contacted_targets": 0,
+        "ineligible_targets": 0,
+        "missing_sample_user_requests": 0
+      },
+      "timings_seconds": {
+        "feature_history": 0.465,
+        "item_times_asof": 29.42,
+        "latest_item_events": 43.624,
+        "item_metadata_asof": 10.147,
+        "catalog": 3.704,
+        "recent_views": 26.965,
+        "requests": 2.08,
+        "past_contacts": 25.624,
+        "future_contacts_for_labels_only": 23.765,
+        "targets": 0.491,
+        "sample_users": 0.433,
+        "sample_requests": 0.127,
+        "sample_targets": 0.015
+      },
+      "files": {
+        "catalog.parquet": {
+          "bytes": 162435352
+        },
+        "requests.parquet": {
+          "bytes": 12456326
+        },
+        "requests_sample.parquet": {
+          "bytes": 761403
+        },
+        "blocked_pairs.parquet": {
+          "bytes": 20160050
+        },
+        "targets.parquet": {
+          "bytes": 200615
+        },
+        "targets_sample.parquet": {
+          "bytes": 12089
+        }
+      },
+      "elapsed_seconds": 185.776,
+      "completed_at_utc": "2026-12-19T20:52:31.028653+00:00"
+    }
+  },
+  "completed_at_utc": "2026-12-19T20:52:32.303895+00:00",
+  "resources": {
+    "elapsed_seconds": 392.736,
+    "process_peak_memory_bytes": null,
+    "workspace_bytes_before": 13499130295,
+    "workspace_bytes_after": 15132779650,
+    "workspace_disk_delta_bytes": 1633649355,
+    "disk_free_bytes_before": 68104142848,
+    "disk_free_bytes_after": 66457534464,
+    "duckdb_memory_limit": "2500MB",
+    "duckdb_threads": 1,
+    "folds": {
+      "m120h": {
+        "source": {
+          "bytes": 1742818267,
+          "mtime_ns": 1797622162364787400
+        },
+        "seed": 42,
+        "role": "additional_train"
+      },
+      "m96h": {
+        "source": {
+          "bytes": 1742818267,
+          "mtime_ns": 1797622162364787400
+        },
+        "seed": 42,
+        "role": "additional_train"
+      }
+    }
+  }
+}

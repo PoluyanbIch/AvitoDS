@@ -1,0 +1,115 @@
+{
+  "accepted": true,
+  "selected": "V2",
+  "v1": {
+    "requests": 535408,
+    "positive_requests": 7456,
+    "ndcg_at_10_all": 0.002912801873103743,
+    "ndcg_at_10_nonempty": 0.20916542720959344,
+    "recall_at_100_all": 0.005895976215098851,
+    "recall_at_100_nonempty": 0.4233842319438902
+  },
+  "v2": {
+    "requests": 535408,
+    "positive_requests": 7456,
+    "ndcg_at_10_all": 0.003029065628959044,
+    "ndcg_at_10_nonempty": 0.21751421275076502,
+    "recall_at_100_all": 0.00726490043161375,
+    "recall_at_100_nonempty": 0.5216853286332424
+  },
+  "delta_ndcg_nonempty": 0.008348785541171577,
+  "bootstrap": {
+    "repeats": 1000,
+    "seed": 42,
+    "delta_all": 0.00011626375585530168,
+    "ci95_all": [
+      7.495901046451623e-05,
+      0.00016200710260642234
+    ]
+  },
+  "training_dates": [
+    "m48h",
+    "m72h",
+    "m96h",
+    "m120h",
+    "m144h"
+  ],
+  "training_group_limit_per_fold": 2000,
+  "reused_holdout": true,
+  "configuration": {
+    "method": "single",
+    "seeds": [
+      43
+    ],
+    "ranker": {
+      "variant": "R5",
+      "trees": 500,
+      "l2": 10,
+      "columns": [
+        "rank",
+        "graph_score",
+        "co_users",
+        "co_views",
+        "co_favorites",
+        "favorite_users",
+        "contact_users",
+        "graph_rank",
+        "popularity_rank",
+        "recent_rank",
+        "source_mask",
+        "retrieval_source",
+        "source_count",
+        "view_1d",
+        "view_7d",
+        "view_all",
+        "favorite_1d",
+        "favorite_7d",
+        "favorite_all",
+        "contact_1d",
+        "contact_7d",
+        "contact_all",
+        "anchor_favorite_1d",
+        "anchor_view_1d",
+        "candidate_favorite_rate",
+        "candidate_contact_rate",
+        "no_history",
+        "views_trend",
+        "favorites_trend",
+        "view_delta",
+        "favorite_delta",
+        "recent_age_hours",
+        "same_location",
+        "location_share",
+        "candidate_age_days",
+        "candidate_idle_hours",
+        "anchor_elapsed_hours",
+        "user_week_items",
+        "user_week_views",
+        "user_favorites",
+        "user_views",
+        "user_contacts",
+        "segment_views",
+        "segment_items",
+        "category_share",
+        "candidate_user_views",
+        "candidate_user_favorites",
+        "seen",
+        "favorited",
+        "interaction_days",
+        "candidate_user_age_hours",
+        "candidate_user_favorite_age_hours",
+        "events_1d",
+        "events_7d"
+      ],
+      "pool": 200,
+      "dates": [
+        "m72h",
+        "m96h",
+        "m120h",
+        "m144h"
+      ],
+      "decay": null
+    }
+  },
+  "published_model_sha256": "6d0021dbf7ba2b27f01579f40de5c2ce38da33fc195a67548c2ab33bd6967952"
+}
